@@ -2,7 +2,7 @@
    Les pages sont servies depuis la copie de l'appareil, sans retéléchargement à chaque ouverture.
    Une nouvelle version n'arrive que lorsque ce fichier change : pour publier une mise à jour,
    remplacer les fichiers ET changer la valeur de VERSION ci-dessous. */
-const VERSION = "carnets-2026-11-15";
+const VERSION = "carnets-2026-11-27c";
 const FILES = [
   "./", "index.html", "archipel.html", "remarque.html", "peruvienne.html",
   "manifest.json", "manifest-archipel.json", "manifest-remarque.json", "manifest-peruvienne.json",
