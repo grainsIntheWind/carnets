@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest-archipel.json">
 <link rel="apple-touch-icon" href="archipel-180.png">
@@ -190,7 +190,21 @@ ul{padding-left:22px}li{margin:4px 0}
 .ttext p{white-space:pre-line}
 .promo{display:flex;align-items:center;justify-content:center;gap:14px;font-size:64px;animation:pop .6s}.promo .big{font-size:110px;animation:jump 1s ease-in-out 3}.promo b{font-size:40px;color:var(--muted)}
 .pad:has(.comma) .okk{grid-column:1/-1}.pad .comma{background:#fef3c7;box-shadow:0 5px 0 #fcd34d}
-@media (max-width:560px){.ladder{grid-template-columns:repeat(5,1fr)}.rung .rv{font-size:1.3rem}.promo{font-size:48px}.promo .big{font-size:80px}}
+
+.saybar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.saybar .big{padding:10px 16px;font-size:1rem;margin:0}
+.opts.pics{grid-template-columns:1fr 1fr!important}.opts.pics .opt{justify-content:center;font-size:2.7rem;padding:8px 6px;line-height:1.1}.opts.pics .lt{font-size:.9rem}
+.heard{font-size:1.1rem;margin:8px 0}.prn{background:#e0f2fe;border-radius:14px;padding:8px 12px;font-weight:600;color:#075985;margin:8px 0}.sayagain{display:block;margin:8px auto}
+.repbox{background:linear-gradient(160deg,#e0f2fe,#fff);border:4px solid #7dd3fc;border-radius:20px;padding:16px;text-align:center;margin:10px 0}.repen{font-family:"Fredoka",system-ui,sans-serif;font-size:1.8rem;font-weight:700;color:#0c4a6e;line-height:1.3}.repfr{color:var(--muted);margin-top:6px;font-weight:600}
+.recbar{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0}.recbar .big{margin:0}.rec{background:#fee2e2;box-shadow:0 6px 0 #fca5a5}.rec.on{background:#ef4444;color:#fff;animation:recp 1s infinite}@keyframes recp{50%{transform:scale(1.06)}}
+.sents .sent{font-size:1.3rem;line-height:1.5;padding:8px 12px;border-radius:14px;cursor:pointer;margin:6px 0;font-weight:600}.sent .frt{display:block;font-size:.95rem;color:var(--muted);font-weight:500}.sent.on,.ly.on{background:#fef08a}
+.enmods{display:grid;grid-template-columns:1fr 1fr;gap:12px}.enmod{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border:none;margin:0;font-size:1.05rem}.enmod .me{font-size:44px}.enmod small{color:var(--muted)}
+.enlist{display:grid;gap:10px}.enitem{display:flex;align-items:center;gap:14px;text-align:left;border:none;margin:0;width:100%;font-size:1.1rem}.enitem .me{font-size:42px}.enitem small{display:block;color:var(--muted)}.enitem.lock{opacity:.5}
+.lyrics{margin:10px 0}.lyrics .ly{font-family:"Fredoka",system-ui,sans-serif;font-size:1.35rem;font-weight:600;padding:8px 12px;border-radius:14px;margin:4px 0;cursor:pointer}
+.wchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border:none;background:#e0f2fe;color:#075985;border-radius:999px;padding:8px 14px;font-weight:700;font-size:1rem;box-shadow:0 3px 0 #bae6fd}
+.pairs{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.pair{display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;border-radius:999px;padding:4px}
+.warn{background:#fef3c7;border:3px solid #fcd34d}.tgl{display:flex;align-items:center;gap:10px;font-weight:700;margin-top:14px}.tgl input{width:24px;height:24px}
+.frbox{margin-top:12px}.frbox summary{font-weight:700;cursor:pointer}.lbl select{display:block;width:100%;font-size:1rem;padding:10px;border-radius:12px;border:2px solid #c7d2fe;margin-top:6px;background:#fff;color:inherit}
+@media (max-width:560px){.enmods{grid-template-columns:1fr 1fr}.ladder{grid-template-columns:repeat(5,1fr)}.rung .rv{font-size:1.3rem}.promo{font-size:48px}.promo .big{font-size:80px}}
 </style>
 </head>
 <body>
@@ -659,7 +673,7 @@ function genProblem(L){const pool=PB.filter(t=>t.lv.includes(L));
   return pick(pool).f(L)}
 
 /* ================= CONFIGURATION ================= */
-const KEY="archipel-ce2-v1",VERSION="v2.0";
+const KEY="archipel-ce2-v1",VERSION="v2.1";
 const WORLDS=[
  {id:"lecture",name:"L'Île des Histoires",emo:"📚",col:"#ea580c",soft:"#ffedd5",desc:"Lire et comprendre"},
  {id:"fr",name:"Le Château des Mots",emo:"🏰",col:"#7c3aed",soft:"#ede9fe",desc:"Grammaire, orthographe, conjugaison"},
@@ -925,8 +939,8 @@ function parents(){
 <li><b>Estimer</b> avant de calculer : le résultat doit-il être plus grand ou plus petit que les nombres de l'énoncé ?</li>
 <li><b>Vérifier et répondre par une phrase</b> avec l'unité (billes, €, cm…).</li>
 <li>Pour aller plus loin : faire inventer un problème à partir d'un schéma ou d'un calcul (« invente une histoire pour 45 − 18 »).</li></ul></div>
-<div class="card"><h2>À propos</h2><p class="small">Progression en 9 paliers, du CE2 au CM2 : français et mathématiques selon les programmes de 2025 ; sciences et technologie selon le nouveau programme (BO du 11 juin 2026), applicable en CM1 depuis la rentrée 2026 et en CM2 à la rentrée 2027 ; histoire-géographie selon le programme actuel de cycle 3. Chaque partie mélange environ 70 % de questions du palier, 20 % du palier précédent et 10 % du suivant, pour que le passage d'un palier à l'autre se fasse en douceur. Les nombres en lettres suivent l'orthographe recommandée (traits d'union partout). Calculs, conjugaisons et problèmes sont générés automatiquement ; les questions d'histoire, de géographie, de sciences et de français ont été relues et vérifiées, mais une erreur reste possible : signalez-la. Version ${VERSION}.</p>
-<p class="small">Toutes les données (prénom, scores) restent dans ce navigateur, sur cet appareil : rien n'est envoyé sur internet.</p><button class="big ghost" onclick="askOK('Effacer toute la progression (étoiles, trophées, statistiques) ?',()=>{S=Object.assign(blank(),{name:S.name,avatar:S.avatar});save();go('map')})">🗑️ Remettre à zéro</button> <button class="big ghost" onclick="go('map')">🏝️ Retour</button></div>`}
+<div class="card"><h2>À propos</h2><p class="small">Progression en 9 paliers, du CE2 au CM2 : français et mathématiques selon les programmes de 2025 ; sciences et technologie selon le nouveau programme (BO du 11 juin 2026), applicable en CM1 depuis la rentrée 2026 et en CM2 à la rentrée 2027 ; histoire-géographie selon le programme actuel de cycle 3 ; anglais du débutant au niveau A2 (Port des Langues), avec une voix de synthèse anglaise installée sur l'appareil. Chaque partie mélange environ 70 % de questions du palier, 20 % du palier précédent et 10 % du suivant, pour que le passage d'un palier à l'autre se fasse en douceur. Les nombres en lettres suivent l'orthographe recommandée (traits d'union partout). Calculs, conjugaisons et problèmes sont générés automatiquement ; les questions d'histoire, de géographie, de sciences et de français ont été relues et vérifiées, mais une erreur reste possible : signalez-la. Version ${VERSION}.</p>
+<p class="small">Toutes les données (prénom, scores) restent dans ce navigateur, sur cet appareil : rien n'est envoyé sur internet.</p><button class="big ghost" onclick="askOK('Effacer toute la progression (étoiles, trophées, statistiques) ?',()=>{S=Object.assign(blank(),{name:S.name,avatar:S.avatar});palInit();save();go('map')})">🗑️ Remettre à zéro</button> <button class="big ghost" onclick="go('map')">🏝️ Retour</button></div>`}
 
 
 /* =====================================================================
@@ -1673,6 +1687,285 @@ const TEXTS2=[
 ]}
 ];
 
+/* ---- anglais.js ---- */
+/* =====================================================================
+   ANGLAIS — contenus (v2.1). Paliers 1-9 : CE2 → CM2, de « débutant » à A2.
+   VOC : [mot anglais, traduction, emoji, palier, astuce de prononciation (facultative)]
+   ===================================================================== */
+const VOC=[
+["red","rouge","🟥",1],["blue","bleu","🟦",1],["green","vert","🟩",1,"ee = un « i » long : on tient le son."],["yellow","jaune","🟨",1],["orange","orange","🟧",1,"On dit « or-indj » : l'accent est sur OR."],["purple","violet","🟪",1],["black","noir","⬛",1],["white","blanc","⬜",1,"Le h ne se prononce pas : « ouaït »."],["brown","marron","🟫",1],
+["cat","chat","🐱",1,"Le a de cat est entre « a » et « è »."],["dog","chien","🐶",1],["bird","oiseau","🐦",1,"ir se dit comme « eu » un peu long : « beurd »."],["fish","poisson","🐟",1],["mouse","souris","🐭",1,"ou se dit « aou » : « maous »."],["rabbit","lapin","🐰",1,"Le r anglais : la langue ne touche rien, et pas de r dans la gorge."],["horse","cheval","🐴",1,"Le h se souffle, comme pour faire de la buée sur une vitre."],["cow","vache","🐮",1,"ow se dit « aou » : « kaou »."],["pig","cochon","🐷",1],["duck","canard","🦆",1,"u se dit presque comme « a » : « dak »."],
+["mother","mère","👩",2,"th : le bout de la langue entre les dents, et la voix vibre."],["father","père","👨",2,"th : langue entre les dents, la voix vibre."],["sister","sœur","👧",2],["brother","frère","👦",2,"th : langue entre les dents, la voix vibre."],["baby","bébé","👶",2,"a se dit « eï » : « beïbi »."],["grandmother","grand-mère","👵",2],["grandfather","grand-père","👴",2],
+["eye","œil","👁️",2,"Se prononce comme la lettre I : « aï »."],["ear","oreille","👂",2],["nose","nez","👃",2,"o se dit « eou » : « neouz »."],["mouth","bouche","👄",2,"th final : langue entre les dents, on souffle sans voix."],["hand","main","✋",2,"Le h se souffle !"],["foot","pied","🦶",2,"oo court : « fout »."],["leg","jambe","🦵",2],["tooth","dent","🦷",2,"oo long et th soufflé : « touuth »."],
+["pen","stylo","🖊️",2],["pencil","crayon","✏️",2],["book","livre","📕",2],["ruler","règle","📏",2],["scissors","ciseaux","✂️",2,"Le c ne se prononce pas : « sizeurz »."],["schoolbag","cartable","🎒",2,"sch se dit « sk » : « skoul »."],
+["apple","pomme","🍎",3],["banana","banane","🍌",3,"Accent sur la 2e syllabe : ba-NA-na."],["bread","pain","🍞",3,"ea se dit « è » ici : « brèd »."],["cheese","fromage","🧀",3,"ee = « i » long, et le s final vibre comme un z."],["milk","lait","🥛",3],["egg","œuf","🥚",3],["cake","gâteau","🍰",3,"a se dit « eï » : « keïk »."],["pizza","pizza","🍕",3],["carrot","carotte","🥕",3],["strawberry","fraise","🍓",3],["chocolate","chocolat","🍫",3,"Seulement 2 syllabes : « tchok-leut »."],["ice cream","glace","🍦",3],
+["ball","ballon","⚽",3],["kite","cerf-volant","🪁",3,"i se dit « aï » : « kaït »."],["teddy bear","ours en peluche","🧸",3],["bike","vélo","🚲",3],["car","voiture","🚗",3,"ar = un « a » long, et on ne roule pas le r."],["robot","robot","🤖",3,"Accent sur RO : « RO-bot »."],
+["cap","casquette","🧢",4],["T-shirt","tee-shirt","👕",4],["dress","robe","👗",4],["shoes","chaussures","👟",4,"oo long : « chouz »."],["socks","chaussettes","🧦",4],["coat","manteau","🧥",4,"oa se dit « eou » : « keout »."],["gloves","gants","🧤",4,"o se dit presque comme « a » : « glavz »."],["scarf","écharpe","🧣",4],["trousers","pantalon","👖",4,"Au Royaume-Uni « trousers », aux États-Unis « pants »."],
+["house","maison","🏠",4,"Le h se souffle : « haous »."],["door","porte","🚪",4],["window","fenêtre","🪟",4],["bed","lit","🛏️",4],["chair","chaise","🪑",4,"ch se dit « tch » : « tchèr »."],["bath","baignoire","🛁",4,"th final soufflé, sans voix."],["key","clé","🔑",4,"Se dit « ki »."],
+["sunny","ensoleillé","☀️",5],["rainy","pluvieux","🌧️",5],["snowy","neigeux","❄️",5],["windy","venteux","💨",5],["cloudy","nuageux","☁️",5],["stormy","orageux","⛈️",5],["rainbow","arc-en-ciel","🌈",5],
+["lion","lion","🦁",5,"« laï-eun »."],["tiger","tigre","🐯",5,"« taï-gueu »."],["elephant","éléphant","🐘",5,"Accent sur la 1re syllabe : E-le-phant."],["monkey","singe","🐒",5],["giraffe","girafe","🦒",5],["snake","serpent","🐍",5],["bear","ours","🐻",5],["kangaroo","kangourou","🦘",5,"Accent à la fin : kan-ga-ROO."],["penguin","manchot","🐧",5],["zebra","zèbre","🦓",5],["owl","hibou","🦉",5,"ow se dit « aou » : « aoul »."],
+["bus","bus","🚌",5,"u se dit presque « a » : « bas »."],["train","train","🚆",5,"ai se dit « eï » : « treïn »."],["plane","avion","✈️",5],["boat","bateau","⛵",5],["helicopter","hélicoptère","🚁",5],["lorry","camion","🚚",5,"Au Royaume-Uni « lorry », aux États-Unis « truck »."],
+["school","école","🏫",6,"sch se dit « sk » : « skoul »."],["hospital","hôpital","🏥",6,"Le h se souffle !"],["library","bibliothèque","📚",6,"Faux ami : library = bibliothèque, pas librairie !"],["station","gare","🚉",6],["castle","château","🏰",6,"Le t est muet : « kassel »."],["museum","musée","🏛️",6,"Accent au milieu : mu-SE-um."],["cinema","cinéma","🎬",6],["park","parc","🏞️",6],
+["tennis","tennis","🎾",6],["basketball","basket","🏀",6],["swimming","natation","🏊",6],["skiing","ski","⛷️",6],["cycling","cyclisme","🚴",6],["horse riding","équitation","🏇",6],["judo","judo","🥋",6],["rugby","rugby","🏉",6],
+["doctor","médecin","🧑‍⚕️",6],["teacher","enseignant","🧑‍🏫",6],["cook","cuisinier","🧑‍🍳",6],["farmer","agriculteur","🧑‍🌾",6],["firefighter","pompier","🧑‍🚒",6],["pilot","pilote","🧑‍✈️",6,"i se dit « aï » : « païlot »."],["astronaut","astronaute","🧑‍🚀",6],["police officer","policier","👮",6],
+["run","courir","🏃",7],["read","lire","📖",7],["write","écrire","✍️",7,"Le w est muet : « raït »."],["sing","chanter","🎤",7],["dance","danser","💃",7],["sleep","dormir","😴",7,"ee = « i » long : « sliip »."],["eat","manger","🍽️",7,"ea = « i » long : « iit »."],["drink","boire","🥤",7],["paint","peindre","🎨",7],["climb","grimper","🧗",7,"Le b final est muet : « klaïm »."],
+["happy","content","😀",7,"Le h se souffle !"],["sad","triste","😢",7],["angry","en colère","😠",7],["scared","effrayé","😨",7],["tired","fatigué","🥱",7],["surprised","surpris","😲",7],
+["mountain","montagne","⛰️",8],["sea","mer","🌊",8,"Se dit comme la lettre C : « si »."],["island","île","🏝️",8,"Le s est muet : « aï-lend »."],["forest","forêt","🌲",8],["desert","désert","🏜️",8,"Accent sur DE : « DÈ-zeurt »."],["volcano","volcan","🌋",8],["moon","lune","🌙",8,"oo long : « mouun »."],["star","étoile","⭐",8],["planet","planète","🪐",8],["Earth","la Terre","🌍",8,"ear se dit « eu » long, puis th soufflé."],
+["computer","ordinateur","💻",9,"Accent au milieu : com-PU-ter."],["telephone","téléphone","☎️",9],["light bulb","ampoule","💡",9],["rocket","fusée","🚀",9],["microscope","microscope","🔬",9],["magnet","aimant","🧲",9],["clock","horloge","🕰️",9],["map","carte","🗺️",9],["compass","boussole","🧭",9,"o se dit presque « a » : « kam-peuss »."],["telescope","télescope","🔭",9],["battery","pile","🔋",9]
+];
+
+/* paires de sons proches (écoute fine), par palier d'apparition */
+const PAIRS_EN=[
+{p:2,a:"three",b:"tree",fa:"trois",fb:"arbre",k:"th"},{p:2,a:"hair",b:"air",fa:"cheveux",fb:"air",k:"h"},{p:3,a:"ship",b:"sheep",fa:"bateau",fb:"mouton",k:"ee"},{p:3,a:"hat",b:"at",fa:"chapeau",fb:"à",k:"h"},
+{p:4,a:"sit",b:"seat",fa:"s'asseoir",fb:"siège",k:"ee"},{p:4,a:"think",b:"sink",fa:"penser",fb:"évier",k:"th"},{p:4,a:"cap",b:"cup",fa:"casquette",fb:"tasse",k:"a"},{p:5,a:"heat",b:"eat",fa:"chaleur",fb:"manger",k:"h"},
+{p:5,a:"thin",b:"tin",fa:"mince",fb:"boîte de conserve",k:"th"},{p:5,a:"bed",b:"bad",fa:"lit",fb:"mauvais",k:"a"},{p:6,a:"live",b:"leave",fa:"vivre",fb:"partir",k:"ee"},{p:6,a:"hill",b:"ill",fa:"colline",fb:"malade",k:"h"},
+{p:7,a:"thirteen",b:"thirty",fa:"13",fb:"30",k:"stress"},{p:7,a:"fourteen",b:"forty",fa:"14",fb:"40",k:"stress"},{p:8,a:"fifteen",b:"fifty",fa:"15",fb:"50",k:"stress"},{p:8,a:"walked",b:"wanted",fa:"a marché",fb:"a voulu",k:"ed"},
+{p:9,a:"chip",b:"cheap",fa:"frite",fb:"bon marché",k:"ee"},{p:9,a:"mouse",b:"mouth",fa:"souris",fb:"bouche",k:"th"}
+];
+
+/* questions fixes : dialogues, grammaire, culture, sciences et maths en anglais.
+   say = texte anglais lu par la voix ; pr = astuce de prononciation affichée après la réponse */
+const EN=[
+{p:1,sk:"en_dial",ls:"en_hello",q:"Écoute. Que veut dire ce mot ?",say:"Hello!",o:["Bonjour / Salut","Au revoir","Merci","S'il te plaît"],e:"« Hello » sert à dire bonjour à n'importe quel moment de la journée.",pr:"Le h se souffle : on entend « hhè-lo ».",v:"👋"},
+{p:1,sk:"en_dial",q:"Comment dit-on « au revoir » en anglais ?",say:"Goodbye!",o:["Goodbye","Good morning","Thank you","Please"],e:"« Goodbye » ou, entre amis, « Bye! ». Good morning veut dire bonjour, le matin."},
+{p:1,sk:"en_dial",q:"Écoute la question. Que te demande-t-on ?",say:"What's your name?",o:["Comment tu t'appelles ?","Quel âge as-tu ?","Où habites-tu ?","Comment vas-tu ?"],e:"« What's your name? » On répond : « My name is… » ou « I'm… ».",v:"🙂"},
+{p:1,sk:"en_dial",q:"Écoute. Quelle est la bonne réponse à cette question ?",say:"How are you?",o:["I'm fine, thank you.","My name is Tom.","I'm eight.","Goodbye!"],e:"« How are you? » veut dire « Comment vas-tu ? ». On répond : « I'm fine, thank you! » (je vais bien, merci)."},
+{p:1,sk:"en_dial",ls:"en_th",q:"Comment dit-on « merci » en anglais ?",say:"Thank you!",o:["Thank you","Please","Sorry","Hello"],e:"« Thank you » ou « Thanks ». Et pour dire « pardon » : « Sorry ».",pr:"th : le bout de la langue entre les dents, et on souffle."},
+{p:1,sk:"en_dial",q:"Écoute. Que veut dire ce mot ?",say:"Please",o:["S'il te plaît","Merci","Pardon","Oui"],e:"« Please » est le mot magique de la politesse : « A cake, please! »",pr:"ea = un « i » long, et le s vibre comme un z : « pliiz »."},
+{p:1,sk:"en_voc",q:"« Yes » et « no » veulent dire…",say:"Yes. No.",o:["oui et non","non et oui","bonjour et au revoir","merci et pardon"],e:"Yes = oui, no = non. Facile !"},
+{p:1,sk:"en_cult",q:"Quelles sont les couleurs du drapeau du Royaume-Uni ?",o:["Rouge, blanc et bleu","Vert, blanc et rouge","Noir, rouge et jaune","Bleu et jaune"],e:"Le drapeau britannique s'appelle l'« Union Jack ». Comme le drapeau français, il est rouge, blanc et bleu !"},
+{p:1,sk:"en_cult",q:"Quelle est la capitale du Royaume-Uni ?",o:["Londres","Paris","Dublin","New York"],e:"London (Londres) est la capitale du Royaume-Uni. Le fleuve qui la traverse s'appelle la Tamise : « the Thames ».",v:"💂"},
+{p:1,sk:"en_gram",ls:"en_adj",q:"Comment dit-on « un chat noir » ?",say:"a black cat",o:["a black cat","a cat black","black a cat","a cat is black"],e:"En anglais, la couleur se place AVANT le nom : a black cat, a red car."},
+{p:1,sk:"en_gram",q:"Comment dit-on « une voiture rouge » ?",say:"a red car",o:["a red car","a car red","red a car","a reds car"],e:"La couleur avant le nom, et elle ne change jamais : a red car, two red cars."},
+
+{p:2,sk:"en_dial",ls:"en_age",q:"Écoute. Que te demande-t-on ?",say:"How old are you?",o:["Quel âge as-tu ?","Comment t'appelles-tu ?","Où vas-tu ?","Qui est-ce ?"],e:"« How old are you? » On répond : « I'm eight » (j'ai huit ans)."},
+{p:2,sk:"en_gram",q:"Comment dit-on « J'ai huit ans » ?",say:"I'm eight.",o:["I'm eight.","I have eight.","I'm eight years.","My eight."],e:"On dit « I'm eight » ou « I'm eight years old ». En anglais, on « est » 8 ans !",pr:"eight se dit « eït »."},
+{p:2,sk:"en_dial",q:"Écoute. Que veut dire cette phrase ?",say:"This is my brother.",o:["Voici mon frère.","C'est ma sœur.","Mon frère est là-bas.","J'ai un frère."],e:"This is… = voici… / c'est… ; my brother = mon frère.",pr:"this et brother : langue entre les dents, la voix vibre."},
+{p:2,sk:"en_gram",ls:"en_short",q:"« I'm » est la forme courte de…",o:["I am","I have","I can","It is"],e:"I'm = I am (je suis). L'apostrophe remplace la lettre a qui disparaît."},
+{p:2,sk:"en_cult",q:"Quels sont les 4 pays du Royaume-Uni ?",o:["Angleterre, Écosse, pays de Galles, Irlande du Nord","Angleterre, Irlande, Canada, Écosse","Angleterre, Australie, Écosse, pays de Galles","Londres, Écosse, Irlande, Bretagne"],e:"England, Scotland, Wales et Northern Ireland forment le Royaume-Uni : « the United Kingdom » ou « the UK »."},
+{p:2,sk:"en_cult",q:"Quel jour fête-t-on Halloween ?",o:["Le 31 octobre","Le 1er janvier","Le 25 décembre","Le 14 juillet"],e:"Halloween vient d'une très ancienne fête celte d'Irlande et d'Écosse. Les enfants disent « Trick or treat! » : une farce ou une friandise !",v:"🎃"},
+{p:2,sk:"en_dial",q:"Quand dit-on « Good morning » ?",say:"Good morning!",o:["Le matin","Le soir, en partant","Au moment d'aller dormir","Seulement à midi"],e:"Good morning = bonjour le matin. Good afternoon = l'après-midi. Good evening = le soir. Good night = bonne nuit."},
+{p:2,sk:"en_ecoute",q:"Écoute la consigne. Que dois-tu faire ?",say:"Touch your nose!",o:["Toucher ton nez","Toucher ton oreille","Fermer les yeux","Lever la main"],e:"Touch = touche ; nose = nez. À toi : touche ton nez !",v:"👃👂👁️✋"},
+{p:2,sk:"en_gram",ls:"en_plural",q:"Quel est le pluriel de « a book » ?",say:"two books",o:["two books","two book","two bookes","two booken"],e:"Comme en français, on ajoute un s : one book, two books. Mais en anglais, on entend le s !"},
+{p:2,sk:"en_dial",q:"Comment demande-t-on « Qui est-ce ? »",say:"Who is it?",o:["Who is it?","What is it?","Where is it?","How is it?"],e:"Who = qui ; what = quoi ; where = où ; how = comment.",pr:"Le w de who ne se prononce pas : « hou »."},
+
+{p:3,sk:"en_gram",ls:"en_like",q:"Écoute. Que veut dire cette phrase ?",say:"I like chocolate.",o:["J'aime le chocolat.","Je n'aime pas le chocolat.","Je voudrais du chocolat.","J'ai du chocolat."],e:"I like = j'aime. I like chocolate = j'aime le chocolat."},
+{p:3,sk:"en_gram",q:"Comment dit-on « Je n'aime pas les carottes » ?",say:"I don't like carrots.",o:["I don't like carrots.","I not like carrots.","I like not carrots.","I doesn't like carrots."],e:"Pour dire « ne… pas » avec like : I don't like (don't = do not)."},
+{p:3,sk:"en_dial",q:"Écoute la question. Que demande-t-on ?",say:"Have you got a pet?",o:["As-tu un animal de compagnie ?","Aimes-tu les animaux ?","Où est ton chat ?","Veux-tu un gâteau ?"],e:"« Have you got a pet? » On répond « Yes, I have » ou « No, I haven't ». A pet = un animal de compagnie."},
+{p:3,sk:"en_gram",ls:"en_days",q:"En anglais, les jours de la semaine s'écrivent…",o:["avec une majuscule : Monday","sans majuscule : monday","tout en majuscules : MONDAY","avec un trait d'union : Mon-day"],e:"Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday : toujours une majuscule ! Les mois aussi : January, February…"},
+{p:3,sk:"en_voc",q:"Écoute. Quel jour vient juste après ce jour-là ?",say:"Friday",o:["Saturday","Thursday","Sunday","Monday"],e:"Friday = vendredi, puis Saturday = samedi, puis Sunday = dimanche."},
+{p:3,sk:"en_pron",q:"Écoute bien « Wednesday » (mercredi). Quelle lettre ne s'entend pas ?",say:"Wednesday",o:["Le premier d","Le w","Le y","Le s"],e:"On dit « ouènz-deï » : le d du milieu est muet. Même les petits Anglais se trompent en l'écrivant !"},
+{p:3,sk:"en_cult",q:"Au Royaume-Uni, que trouve-t-on dans un « Christmas cracker » ?",o:["Un petit cadeau, une blague et une couronne en papier","Du chocolat chaud","Une bougie parfumée","Un biscuit salé"],e:"Le cracker est un tube en papier qu'on tire à deux : il fait « crac ! » et libère un petit cadeau, une blague et une couronne en papier qu'on porte pendant le repas de Noël.",v:"🎄"},
+{p:3,sk:"en_cult",q:"Au Royaume-Uni, qui apporte les cadeaux à Noël ?",o:["Father Christmas","The Easter Bunny","The Tooth Fairy","Jack Frost"],e:"Father Christmas, qu'on appelle aussi Santa Claus. Les enfants accrochent un bas, « a stocking ». The Tooth Fairy, c'est la fée des dents, comme notre petite souris !"},
+{p:3,sk:"en_dial",ls:"en_an",q:"Comment dit-on poliment « Je voudrais une pomme, s'il vous plaît » ?",say:"I'd like an apple, please.",o:["I'd like an apple, please.","I like a apple, please.","I want apple please.","Give me apple."],e:"I'd like = je voudrais, c'est plus poli que « I want ». Devant un son de voyelle, on dit « an » : an apple."},
+{p:3,sk:"en_gram",q:"« a » ou « an » ? Comment dit-on « un œuf » ?",say:"an egg",o:["an egg","a egg"],e:"Egg commence par un son de voyelle : an egg. Mais a banana, a cake."},
+{p:3,sk:"en_maths",q:"Écoute le calcul. Combien font… ?",say:"Five plus five.",o:["10","55","5","15"],e:"Five plus five equals ten : 5 + 5 = 10. Plus = plus, equals = égale."},
+
+{p:4,sk:"en_ecoute",q:"Écoute. Que veut dire cette phrase ?",say:"I'm wearing a red T-shirt.",o:["Je porte un tee-shirt rouge.","J'achète un tee-shirt rouge.","J'aime les tee-shirts rouges.","Je lave un tee-shirt rouge."],e:"I'm wearing… = je porte (en ce moment). Un tee-shirt rouge : a red T-shirt, la couleur avant le nom !"},
+{p:4,sk:"en_cult",q:"Un pantalon se dit « trousers » au Royaume-Uni. Et aux États-Unis ?",o:["pants","shorts","jeans","socks"],e:"Les Américains disent « pants ». Attention : en Angleterre, « pants » veut dire… slip ! 😄"},
+{p:4,sk:"en_cult",q:"Quelle est la capitale des États-Unis ?",o:["Washington","New York","Los Angeles","Chicago"],e:"Washington, D.C. est la capitale. New York est la plus grande ville, mais ce n'est pas la capitale !",v:"🇺🇸"},
+{p:4,sk:"en_cult",q:"Combien d'étoiles y a-t-il sur le drapeau des États-Unis ?",o:["50, une par État","13, une par colonie","100","Une seule grande étoile"],e:"50 étoiles pour les 50 États, et 13 bandes rouges et blanches pour les 13 colonies du début."},
+{p:4,sk:"en_cult",q:"Quel pays a offert la statue de la Liberté aux États-Unis ?",o:["La France","Le Royaume-Uni","L'Espagne","Le Canada"],e:"La France l'a offerte pour célébrer l'amitié entre les deux pays ; elle a été inaugurée à New York en 1886. Gustave Eiffel a conçu sa structure intérieure !",v:"🗽"},
+{p:4,sk:"en_gram",ls:"en_havegot",q:"Complète : « She ___ a cat. »",say:"She has got a cat.",o:["has got","have got","is got","haves got"],e:"I have got, you have got, mais he / she / it HAS got. Forme courte : she's got."},
+{p:4,sk:"en_ecoute",ls:"en_prep",q:"Écoute. Où est le chat ?",say:"The cat is under the bed.",o:["Sous le lit","Sur le lit","À côté du lit","Dans le lit"],e:"under = sous ; on = sur ; in = dans ; next to = à côté de."},
+{p:4,sk:"en_ecoute",q:"Écoute. Où est le livre ?",say:"The book is on the table.",o:["Sur la table","Sous la table","Dans le tiroir","Devant la table"],e:"on = sur. The book is on the table = le livre est sur la table."},
+{p:4,sk:"en_cult",q:"Thanksgiving est une grande fête de famille aux États-Unis. Quel est son plat le plus célèbre ?",o:["La dinde","La raclette","Les crêpes","La paella"],e:"On la fête le 4e jeudi de novembre, avec une dinde (a turkey) et une tarte à la citrouille (a pumpkin pie)."},
+{p:4,sk:"en_dial",q:"Comment dit-on « Où est ma chaussure ? »",say:"Where is my shoe?",o:["Where is my shoe?","What is my shoe?","Who is my shoe?","When is my shoe?"],e:"where = où ; what = quoi ; who = qui ; when = quand."},
+{p:4,sk:"en_pron",ls:"en_h",q:"Écoute « house ». Comment commence ce mot ?",say:"house",o:["Par un h soufflé","Par un son « o »","Par un son « ou »","Par un h muet comme en français"],e:"En anglais, le h se prononce presque toujours : on souffle, comme pour faire de la buée sur une vitre. house, hat, hello !"},
+{p:4,sk:"en_maths",q:"Écoute le calcul. Combien font… ?",say:"Twelve minus four.",o:["8","16","6","9"],e:"Twelve minus four equals eight : 12 − 4 = 8. Minus = moins."},
+
+{p:5,sk:"en_ecoute",ls:"en_weather",q:"Écoute. Quel temps fait-il ?",say:"It's raining.",o:["Il pleut 🌧️","Il fait beau ☀️","Il neige ❄️","Il y a du vent 💨"],e:"It's raining = il pleut. It's sunny = il fait beau. It's snowing = il neige."},
+{p:5,sk:"en_dial",q:"Comment demande-t-on « Quel temps fait-il ? »",o:["What's the weather like?","What time is it?","How old is the weather?","Where is the weather?"],e:"What's the weather like? On répond : It's sunny, it's cold, it's windy…"},
+{p:5,sk:"en_gram",ls:"en_can",q:"Écoute. Que veut dire cette phrase ?",say:"I can swim, but I can't fly.",o:["Je sais nager mais je ne sais pas voler.","Je nage et je vole.","Je ne sais pas nager mais je vole.","Je voudrais nager et voler."],e:"I can = je sais / je peux. I can't = je ne sais pas / je ne peux pas."},
+{p:5,sk:"en_gram",q:"Complète : « Can you ride a bike? » — « Yes, I ___. »",say:"Can you ride a bike? Yes, I can.",o:["can","do","am","have"],e:"On répond avec le même petit mot : Can you…? Yes, I can. / No, I can't."},
+{p:5,sk:"en_gram",ls:"en_thereis",q:"Complète : « There ___ three apples on the table. »",say:"There are three apples on the table.",o:["are","is","am","be"],e:"There is + une seule chose ; there are + plusieurs. There are three apples."},
+{p:5,sk:"en_cult",q:"Quelle est la capitale de l'Australie ?",o:["Canberra","Sydney","Melbourne","Wellington"],e:"Beaucoup pensent à Sydney, la plus grande ville, mais la capitale est Canberra. Wellington est la capitale de la Nouvelle-Zélande.",v:"🦘"},
+{p:5,sk:"en_cult",q:"Quel animal australien mange des feuilles d'eucalyptus et dort une grande partie de la journée ?",o:["Le koala","Le kangourou","L'ornithorynque","Le dingo"],e:"Le koala n'est pas un ours : c'est un marsupial, comme le kangourou. La maman porte son petit dans une poche."},
+{p:5,sk:"en_cult",q:"Stonehenge, en Angleterre, c'est…",o:["Un cercle de très grandes pierres dressées à la Préhistoire","Un château du Moyen Âge","La tour de l'horloge de Londres","Un pont sur la Tamise"],e:"Stonehenge a été construit il y a environ 4 500 à 5 000 ans. On pense que c'était un lieu de cérémonies, en lien avec le Soleil."},
+{p:5,sk:"en_cult",q:"Le 5 novembre, les Britanniques fêtent « Bonfire Night ». Que voit-on ce soir-là ?",o:["Des feux de joie et des feux d'artifice","Des œufs en chocolat","Des sapins décorés","Des citrouilles sculptées"],e:"On se souvient d'un complot raté de 1605 contre le Parlement de Londres. Les familles se réunissent autour de grands feux (bonfires) et regardent des feux d'artifice.",v:"🎆"},
+{p:5,sk:"en_ecoute",q:"Écoute la devinette. De quel animal parle-t-on ?",say:"It's big and grey. It has got a long trunk.",o:["L'éléphant 🐘","La girafe 🦒","Le lion 🦁","Le singe 🐒"],e:"big = grand ; grey = gris ; a long trunk = une longue trompe."},
+{p:5,sk:"en_ecoute",q:"Écoute. Que veut dire cette phrase ?",say:"It's cold today.",o:["Il fait froid aujourd'hui.","Il fait chaud aujourd'hui.","Il fait beau aujourd'hui.","Il fait nuit aujourd'hui."],e:"cold = froid ; hot = chaud ; today = aujourd'hui."},
+
+{p:6,sk:"en_ecoute",q:"Écoute. Quelle heure est-il ?",say:"It's quarter past seven.",o:["7 h 15","6 h 45","7 h 45","7 h 25"],e:"quarter past seven = le quart après sept heures : 7 h 15."},
+{p:6,sk:"en_ecoute",q:"Écoute. Quelle heure est-il ?",say:"It's quarter to nine.",o:["8 h 45","9 h 15","9 h 45","8 h 15"],e:"quarter to nine = neuf heures moins le quart : 8 h 45."},
+{p:6,sk:"en_voc",ls:"en_falsefriends",q:"Attention, faux ami ! Que veut dire « library » ?",say:"library",o:["bibliothèque","librairie","liberté","livre"],e:"Une library prête des livres : c'est une bibliothèque. Une librairie, où l'on achète des livres, se dit « a bookshop »."},
+{p:6,sk:"en_ecoute",q:"Écoute. Quel métier veut faire cet enfant ?",say:"I want to be a vet.",o:["Vétérinaire","Vendeur","Pilote","Pompier"],e:"a vet = un ou une vétérinaire. I want to be… = je veux être…"},
+{p:6,sk:"en_cult",q:"Comment les Londoniens surnomment-ils leur métro ?",o:["The Tube","The Snake","The Worm","The Rail"],e:"Ouvert en 1863, le métro de Londres est le plus ancien du monde. On l'appelle « the Tube » à cause de la forme ronde de ses tunnels.",v:"🚇"},
+{p:6,sk:"en_cult",q:"Qui était William Shakespeare ?",o:["Un célèbre auteur de théâtre anglais","Un roi d'Angleterre","Un explorateur","Un inventeur"],e:"Shakespeare (1564-1616) a écrit des pièces comme « Roméo et Juliette ». On les joue encore partout dans le monde !",v:"🎭"},
+{p:6,sk:"en_cult",q:"Le mur d'Hadrien, dans le nord de l'Angleterre, a été construit par…",o:["les Romains","les Vikings","les Gaulois","les Égyptiens"],e:"À partir de l'an 122, l'empereur romain Hadrien fait construire ce mur d'environ 117 km pour protéger la limite nord de la province romaine de Bretagne (Britannia)."},
+{p:6,sk:"en_gram",ls:"en_3rd",q:"Complète : « He ___ football every Saturday. »",say:"He plays football every Saturday.",o:["plays","play","playing","is play"],e:"Au présent, avec he, she ou it, on ajoute un -s au verbe : I play, he plays."},
+{p:6,sk:"en_ecoute",q:"Écoute. Où va Tom ?",say:"Tom is going to the swimming pool.",o:["À la piscine 🏊","À l'école 🏫","Au parc 🏞️","À la gare 🚉"],e:"the swimming pool = la piscine."},
+{p:6,sk:"en_maths",q:"Écoute le problème. Combien d'œufs y a-t-il ?",say:"There are three boxes. There are six eggs in each box.",o:["18","9","36","12"],e:"3 boîtes de 6 œufs : 3 × 6 = 18. Each box = chaque boîte. Three times six equals eighteen!"},
+{p:6,sk:"en_sci",q:"Écoute. Que veut dire cette phrase ?",say:"Plants need water and light to grow.",o:["Les plantes ont besoin d'eau et de lumière pour pousser.","Les plantes n'aiment pas l'eau.","Les plantes poussent dans le noir.","Les plantes boivent du lait."],e:"need = avoir besoin de ; light = lumière ; to grow = pour pousser."},
+
+{p:7,sk:"en_gram",ls:"en_ing",q:"Écoute. Que veut dire cette phrase ?",say:"She is reading a book.",o:["Elle est en train de lire un livre.","Elle a lu un livre.","Elle lira un livre.","Elle n'aime pas lire."],e:"be + verbe en -ing = être en train de. She is reading = elle est en train de lire."},
+{p:7,sk:"en_gram",q:"Complète : « Look! The children ___ in the garden. »",say:"Look! The children are playing in the garden.",o:["are playing","is playing","play","plays"],e:"Les enfants sont plusieurs : they are… + playing. « Look! » montre que ça se passe maintenant."},
+{p:7,sk:"en_ecoute",ls:"en_routine",q:"Écoute. Que veut dire cette phrase ?",say:"I get up at seven o'clock.",o:["Je me lève à 7 heures.","Je me couche à 7 heures.","Je mange à 7 heures.","J'ai 7 ans."],e:"get up = se lever ; go to bed = se coucher ; o'clock = heure pile."},
+{p:7,sk:"en_gram",ls:"en_compar",q:"Complète : « An elephant is ___ than a mouse. »",say:"An elephant is bigger than a mouse.",o:["bigger","biger","more big","big"],e:"Pour comparer : adjectif court + -er + than. big → bigger (on double le g), tall → taller."},
+{p:7,sk:"en_voc",q:"Quel est le contraire de « happy » ?",say:"happy",o:["sad","angry","tired","hungry"],e:"happy = content ; sad = triste."},
+{p:7,sk:"en_cult",q:"Quelles sont les deux langues officielles du Canada ?",o:["L'anglais et le français","L'anglais et l'espagnol","Le français et l'allemand","L'anglais et le portugais"],e:"Le Canada est officiellement bilingue. Au Québec, on parle surtout français !",v:"🇨🇦"},
+{p:7,sk:"en_cult",q:"Dans lequel de ces pays l'anglais n'est-il PAS une langue officielle ?",o:["Le Brésil","L'Irlande","L'Inde","L'Afrique du Sud"],e:"Au Brésil, on parle portugais. L'anglais est langue officielle en Irlande (avec l'irlandais), en Inde et en Afrique du Sud (avec d'autres langues)."},
+{p:7,sk:"en_maths",q:"Écoute le problème. Combien de bonbons Sam a-t-il maintenant ?",say:"Sam has got twelve sweets. He gives five sweets to his sister.",o:["7","17","5","12"],e:"gives = donne. 12 − 5 = 7. He has got seven sweets left."},
+{p:7,sk:"en_sci",q:"Écoute. Que veut dire cette phrase ?",say:"Water freezes at zero degrees.",o:["L'eau gèle à zéro degré.","L'eau bout à zéro degré.","L'eau est chaude à zéro degré.","L'eau coule à zéro degré."],e:"freeze = geler ; boil = bouillir. Water boils at one hundred degrees."},
+{p:7,sk:"en_ecoute",q:"Écoute. Comment se sent Lucy ?",say:"Lucy is tired. She wants to go to bed.",o:["Fatiguée 🥱","Triste 😢","En colère 😠","Surprise 😲"],e:"tired = fatigué(e) ; she wants to go to bed = elle veut aller se coucher."},
+{p:7,sk:"en_pron",ls:"en_silent",q:"Écoute « knife » (couteau). Quelle lettre est muette ?",say:"knife",o:["Le k","Le n","Le f","Le i"],e:"Devant un n, le k ne se prononce pas : knife, know, knee."},
+
+{p:8,sk:"en_gram",ls:"en_past",q:"Écoute. Que veut dire cette phrase ?",say:"Yesterday, I played tennis.",o:["Hier, j'ai joué au tennis.","Demain, je jouerai au tennis.","Je joue au tennis.","J'aime le tennis."],e:"Au passé, on ajoute -ed au verbe : play → played. Yesterday = hier."},
+{p:8,sk:"en_gram",ls:"en_irr",q:"Quel est le passé de « go » ?",say:"go, went",o:["went","goed","gone","goes"],e:"go est irrégulier : I go → I went (je suis allé). Yesterday, I went to the zoo."},
+{p:8,sk:"en_ecoute",q:"Écoute. Qu'est-ce qu'Emma a vu ?",say:"Last Sunday, Emma saw a fox in the garden.",o:["Un renard","Un chat","Un oiseau","Un lapin"],e:"saw = passé de see (voir) ; a fox = un renard ; last Sunday = dimanche dernier."},
+{p:8,sk:"en_gram",q:"Complète la question : « Where ___ you go last summer? »",say:"Where did you go last summer?",o:["did","do","was","went"],e:"Pour poser une question au passé : did + verbe de base. Where did you go?"},
+{p:8,sk:"en_pron",ls:"en_ed",q:"Écoute « wanted ». Comment se prononce la fin -ed ?",say:"wanted",o:["« id » : une syllabe de plus","« t »","« d »","Elle est muette"],e:"Après un t ou un d, -ed se dit « id » : wanted, needed. Sinon, on entend « t » (walked) ou « d » (played)."},
+{p:8,sk:"en_cult",q:"Où a commencé le grand incendie de Londres, en 1666 ?",o:["Dans une boulangerie","Dans un château","Dans une église","Sur un bateau"],e:"Le feu est parti d'une boulangerie de Pudding Lane le 2 septembre 1666 et a duré environ quatre jours. La cathédrale Saint-Paul a ensuite été reconstruite par l'architecte Christopher Wren."},
+{p:8,sk:"en_cult",q:"Quel savant anglais a expliqué la gravitation, la force qui fait tomber les objets ?",o:["Isaac Newton","Charles Darwin","William Shakespeare","Neil Armstrong"],e:"Isaac Newton (1643-1727). Selon une célèbre anecdote, la chute d'une pomme l'aurait fait réfléchir !",v:"🍎"},
+{p:8,sk:"en_cult",q:"Le savant anglais Charles Darwin est célèbre pour avoir étudié…",o:["l'évolution des êtres vivants","les volcans","l'électricité","les planètes"],e:"Pendant un long voyage en bateau, il a observé les animaux, notamment aux îles Galápagos. Il a expliqué comment les espèces changent au fil du temps."},
+{p:8,sk:"en_cult",q:"En 1912, le paquebot Titanic a coulé lors de son premier voyage. Il partait d'Angleterre pour aller à…",o:["New York","Sydney","Le Cap","Rio de Janeiro"],e:"Le Titanic a quitté Southampton pour New York. Il a heurté un iceberg dans l'océan Atlantique, dans la nuit du 14 au 15 avril 1912."},
+{p:8,sk:"en_sci",q:"Écoute. Que veut dire cette phrase ?",say:"The Earth goes around the Sun.",o:["La Terre tourne autour du Soleil.","Le Soleil tourne autour de la Terre.","La Terre est plus grande que le Soleil.","Le Soleil se couche sur la Terre."],e:"goes around = tourne autour de. Il lui faut un an pour en faire le tour : one year!"},
+{p:8,sk:"en_voc",q:"Comment dit-on « Europe » et « Afrique » en anglais ?",ansSay:"Europe and Africa",o:["Europe et Africa","Europa et Afrika","Europe et Afrique","Uropa et Africa"],e:"Les continents : Europe, Africa, Asia, America, Oceania, Antarctica.",pr:"Europe se dit « you-reup »."},
+
+{p:9,sk:"en_gram",ls:"en_goingto",q:"Écoute. Que veut dire cette phrase ?",say:"I'm going to visit my grandmother tomorrow.",o:["Je vais rendre visite à ma grand-mère demain.","Je suis allé chez ma grand-mère hier.","Je rends visite à ma grand-mère.","Ma grand-mère vient demain."],e:"be going to + verbe = aller faire quelque chose (un projet). Tomorrow = demain."},
+{p:9,sk:"en_gram",q:"Complète : « Tomorrow it ___ rain. »",say:"Tomorrow it will rain.",o:["will","is","did","was"],e:"will + verbe = futur : it will rain = il pleuvra."},
+{p:9,sk:"en_voc",q:"Écoute cette expression. Que veut-elle dire ?",say:"It's raining cats and dogs!",o:["Il pleut des cordes !","Il pleut des chats et des chiens.","Les animaux ont peur de la pluie.","Il fait un temps de chien."],e:"C'est une expression : il pleut énormément. Aucun animal ne tombe du ciel ! 😄"},
+{p:9,sk:"en_cult",q:"Un Britannique mange un « biscuit ». Comment dit un Américain ?",o:["a cookie","a cake","a bread","a candy"],e:"biscuit (anglais britannique) = cookie (anglais américain)."},
+{p:9,sk:"en_cult",q:"Un Britannique prend « the lift ». Que prend un Américain ?",o:["the elevator","the escalator","the stairs","the subway"],e:"lift (britannique) = elevator (américain) = ascenseur."},
+{p:9,sk:"en_cult",q:"Qui a été le premier homme à marcher sur la Lune, en juillet 1969 ?",o:["Neil Armstrong","Buzz Aldrin","Youri Gagarine","Isaac Newton"],e:"Neil Armstrong a dit : « That's one small step for man, one giant leap for mankind » (un petit pas pour l'homme, un bond de géant pour l'humanité). Buzz Aldrin l'a suivi quelques minutes plus tard.",v:"🌕"},
+{p:9,sk:"en_cult",q:"Quelle phrase célèbre Martin Luther King a-t-il répétée dans son grand discours de 1963 ?",o:["« I have a dream »","« Yes, we can »","« To be or not to be »","« Keep calm and carry on »"],e:"« J'ai un rêve » : celui d'un pays où tous les enfants, quelle que soit leur couleur de peau, seraient traités de la même façon. Il s'est battu pacifiquement pour l'égalité des droits aux États-Unis."},
+{p:9,sk:"en_voc",q:"Faux ami ! Que veut dire « actually » ?",say:"actually",o:["en fait","actuellement","activement","exactement"],e:"actually = en fait. « Actuellement » se dit « at the moment » ou « currently »."},
+{p:9,sk:"en_maths",q:"Écoute la question. Quelle est la réponse ?",say:"What is a quarter of twenty?",o:["5","4","10","25"],e:"a quarter = un quart. 20 ÷ 4 = 5."},
+{p:9,sk:"en_voc",ls:"en_ordinal",q:"Comment dit-on « le 14 juillet » en anglais britannique ?",say:"the fourteenth of July",o:["the fourteenth of July","the fourteen of July","the fourth of July","July the fourteen"],e:"Pour les dates, on utilise first, second, third, fourth… fourteenth. Le 4 juillet, « the Fourth of July », est la fête nationale américaine !"},
+{p:9,sk:"en_pron",ls:"en_stress",q:"Écoute « photograph ». Quelle syllabe est la plus forte ?",say:"photograph",keepSay:true,o:["PHO-to-graph","pho-TO-graph","pho-to-GRAPH","Aucune"],e:"Chaque mot anglais a une syllabe plus forte : PHO-to-graph. Mais on dit pho-TO-gra-pher ! C'est la musique de l'anglais."},
+{p:9,sk:"en_ecoute",q:"Écoute. Que propose Ben ?",say:"Let's go to the cinema tonight!",o:["D'aller au cinéma ce soir","D'aller au cinéma demain","De regarder la télévision","D'aller au restaurant"],e:"Let's… = allons… / faisons… ; tonight = ce soir."}
+];
+
+/* mini-leçons : t = titre, b = texte, ex = exemples à écouter */
+const LESSONS_EN={
+en_hello:{t:"Dire bonjour en anglais",b:"Hello! (bonjour, salut) marche toute la journée. Le matin, on peut dire Good morning! Pour partir : Goodbye! ou Bye! Pour se présenter : My name is… ou I'm…",ex:["Hello!","Good morning!","My name is Lily.","Goodbye!"]},
+en_th:{t:"Le son « th », la star de l'anglais",b:"Ce son n'existe pas en français. Mets le bout de ta langue entre tes dents (pas plus loin !), puis souffle doucement. Si tu dis « s » ou « f » à la place, ce n'est plus le même mot : three (trois) n'est pas tree (arbre) !",ex:["thank you","three","think","the"]},
+en_adj:{t:"La couleur avant le nom",b:"En français, on dit « un chat noir ». En anglais, c'est l'inverse : la couleur passe devant ! a black cat, a red car. Et elle ne prend jamais de s : two red cars.",ex:["a black cat","a red car","two green apples"]},
+en_age:{t:"Dire son âge",b:"En anglais, on « est » son âge : I'm eight (je suis huit) = j'ai huit ans. On peut ajouter years old : I'm eight years old. La question : How old are you?",ex:["How old are you?","I'm eight.","I'm eight years old."]},
+en_short:{t:"Les formes courtes",b:"Les Anglais raccourcissent souvent : I am → I'm, you are → you're, it is → it's, do not → don't. L'apostrophe remplace les lettres qui disparaissent.",ex:["I'm happy.","It's red.","I don't know."]},
+en_plural:{t:"Le pluriel",b:"Comme en français, on ajoute un s : a book → two books. Différence : en anglais, ce s s'entend ! Quelques pluriels sont spéciaux : a child → children, a mouse → mice, a foot → feet.",ex:["two books","three cats","children","mice"]},
+en_like:{t:"J'aime, je n'aime pas",b:"I like = j'aime. I don't like = je n'aime pas. I love = j'adore. Pour demander : Do you like…? On répond : Yes, I do ! ou No, I don't !",ex:["I like apples.","I don't like cheese.","Do you like pizza?","Yes, I do!"]},
+en_days:{t:"Les jours de la semaine",b:"Monday (lundi), Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday (dimanche). En anglais, ils prennent toujours une majuscule, comme les mois : January, February…",ex:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]},
+en_an:{t:"a ou an ?",b:"Devant un son de consonne, on dit a : a banana, a cake. Devant un son de voyelle (a, e, i, o, u), on dit an : an apple, an egg, an orange. C'est plus facile à prononcer !",ex:["a banana","an apple","an egg","an orange"]},
+en_havegot:{t:"Avoir : have got",b:"Pour dire « avoir » : I have got a cat (j'ai un chat). Avec he, she, it : she has got. En plus court : I've got, she's got. La question : Have you got a pet?",ex:["I have got a cat.","She has got a dog.","Have you got a pet?"]},
+en_prep:{t:"Où est-ce ?",b:"in = dans ; on = sur ; under = sous ; next to = à côté de ; behind = derrière ; in front of = devant. The cat is under the bed : le chat est sous le lit.",ex:["in the box","on the table","under the bed","next to the door"]},
+en_h:{t:"Le h qui souffle",b:"En français, le h est muet. En anglais, on l'entend presque toujours : on souffle de l'air, comme pour faire de la buée sur une vitre. Attention : hair (cheveux) et air (air) sont deux mots différents !",ex:["hello","house","happy","horse"]},
+en_weather:{t:"La météo",b:"Pour demander : What's the weather like? Pour répondre : It's sunny (il fait beau), it's raining (il pleut), it's snowing (il neige), it's windy (il y a du vent), it's cold (il fait froid), it's hot (il fait chaud).",ex:["What's the weather like?","It's sunny.","It's raining.","It's cold."]},
+en_can:{t:"Savoir faire : can",b:"I can = je sais / je peux. I can't = je ne sais pas / je ne peux pas. can ne change jamais : she can swim. La question : Can you swim? Yes, I can! / No, I can't!",ex:["I can swim.","I can't fly.","Can you dance?","Yes, I can!"]},
+en_thereis:{t:"Il y a : there is, there are",b:"There is + une seule chose : there is a cat. There are + plusieurs choses : there are three cats. Pour demander : Is there…? Are there…?",ex:["There is a cat.","There are three birds.","Is there a park?"]},
+en_time:{t:"Lire l'heure en anglais",b:"Heure pile : It's three o'clock (3 h). La demie : half past three (3 h 30). Le quart après : quarter past three (3 h 15). Le quart avant : quarter to four (3 h 45). La question : What time is it?",ex:["What time is it?","It's three o'clock.","It's half past three.","It's quarter to four."]},
+en_falsefriends:{t:"Les faux amis",b:"Certains mots ressemblent au français mais veulent dire autre chose ! library = bibliothèque (pas librairie). actually = en fait (pas actuellement). sensible = raisonnable (pas sensible). Méfie-toi des faux jumeaux !",ex:["library","bookshop","actually"]},
+en_3rd:{t:"Le petit s de he, she, it",b:"Au présent, avec he, she ou it, le verbe prend un s : I play → he plays ; I like → she likes. C'est la seule fois où le verbe change ! Pour have : she has.",ex:["I play.","He plays.","She likes cats.","It has got a tail."]},
+en_ing:{t:"Être en train de : -ing",b:"Pour une action qui se passe maintenant : am / is / are + verbe en -ing. I am reading (je suis en train de lire). They are playing (ils sont en train de jouer).",ex:["I am reading.","She is dancing.","They are playing."]},
+en_routine:{t:"Ma journée",b:"I get up (je me lève), I have breakfast (je prends mon petit-déjeuner), I go to school (je vais à l'école), I have lunch (je déjeune), I go to bed (je me couche). On ajoute l'heure : at seven o'clock.",ex:["I get up at seven o'clock.","I go to school.","I go to bed at nine."]},
+en_compar:{t:"Comparer",b:"Pour un adjectif court : -er + than. tall → taller than (plus grand que), small → smaller than. On double parfois la consonne : big → bigger. Pour un adjectif long : more… than : more beautiful than.",ex:["taller than","bigger than","more beautiful than"]},
+en_silent:{t:"Les lettres muettes",b:"L'anglais a des lettres qu'on écrit mais qu'on ne prononce pas ! k devant n : knife, know. w devant r : write. b après m : climb. s dans island. h dans hour. Il faut les retenir à l'écrit.",ex:["knife","write","climb","island","hour"]},
+en_past:{t:"Raconter au passé",b:"Pour la plupart des verbes, on ajoute -ed : play → played, watch → watched. Le verbe ne change pas avec he ou she : I played, she played. Mots utiles : yesterday (hier), last week (la semaine dernière).",ex:["I played tennis.","She watched a film.","Yesterday, we walked to school."]},
+en_irr:{t:"Les verbes irréguliers",b:"Certains verbes très courants ont un passé spécial, à apprendre par cœur : go → went, see → saw, eat → ate, have → had, be → was / were, make → made.",ex:["I went","I saw","I ate","I had","I was"]},
+en_ed:{t:"Comment dire -ed ?",b:"La fin -ed a trois sons ! Après t ou d : « id » (wanted, needed). Après un son dur comme k, p, s, ch : « t » (walked, jumped). Dans les autres cas : « d » (played, opened). Écoute bien la différence.",ex:["wanted","walked","played"]},
+en_goingto:{t:"Parler du futur",b:"Pour un projet : be going to + verbe. I'm going to visit London (je vais visiter Londres). Pour une prévision ou une promesse : will + verbe. It will rain (il pleuvra). I will help you (je t'aiderai).",ex:["I'm going to visit London.","It will rain tomorrow.","I will help you."]},
+en_ordinal:{t:"Premier, deuxième…",b:"first (1er), second (2e), third (3e), puis on ajoute -th : fourth, fifth, sixth… twentieth. On les utilise pour les dates : the first of May (le 1er mai), the fourteenth of July.",ex:["first","second","third","fourth","the first of May"]},
+en_stress:{t:"La musique de l'anglais",b:"Dans chaque mot anglais, une syllabe est plus forte que les autres : c'est l'accent tonique. BA-by, ba-NA-na, com-PU-ter, E-le-phant. Si tu tapes dans tes mains sur la syllabe forte, tu parleras comme un vrai Anglais !",ex:["banana","computer","elephant","photograph"]},
+en_numbers:{t:"Compter jusqu'à 10",b:"one, two, three, four, five, six, seven, eight, nine, ten. Attention à three : la langue entre les dents ! Et zero se dit « zi-rô ».",ex:["one, two, three","four, five, six","seven, eight, nine, ten"]},
+en_teens:{t:"De 11 à 20",b:"eleven (11), twelve (12), puis on ajoute -teen : thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen. Et 20 : twenty. Dans les -teen, la fin est forte : four-TEEN.",ex:["eleven, twelve","thirteen, fourteen, fifteen","sixteen, seventeen","eighteen, nineteen, twenty"]},
+en_tens:{t:"Les dizaines",b:"twenty (20), thirty, forty, fifty, sixty, seventy, eighty, ninety (90), one hundred (100). Les dizaines finissent par -ty, avec la force au début : FOR-ty. Ne confonds pas fourteen (14) et forty (40) ! Ensuite : twenty-one, thirty-five…",ex:["twenty","thirty","forty","fourteen, forty","thirty-five"]},
+en_plus:{t:"Calculer en anglais",b:"+ se dit plus, − se dit minus, × se dit times, et = se dit equals. 4 + 3 = 7 : four plus three equals seven. La question : What is four plus three?",ex:["Four plus three equals seven.","Ten minus two equals eight.","What is six times seven?"]},
+en_money:{t:"L'argent anglais",b:"Au Royaume-Uni, on paie en livres sterling (pounds, £) et en pence (p). 1 pound = 100 pence. £3.50 se dit three pounds fifty. Attention : les Anglais mettent un point, pas une virgule !",ex:["one pound","fifty pence","three pounds fifty","How much is it?"]},
+en_fractions:{t:"Les fractions",b:"a half (un demi), a third (un tiers), a quarter (un quart), three quarters (trois quarts). Half of ten is five : la moitié de 10, c'est 5.",ex:["a half","a quarter","three quarters","Half of ten is five."]}
+};
+
+/* histoires originales : s = [anglais, français] ; questions de compréhension */
+const STORIES_EN=[
+{id:"ens1",p:1,title:"My cat Tiger",emo:"🐱",s:[["Hello! My name is Lucy.","Bonjour ! Je m'appelle Lucy."],["I have got a cat.","J'ai un chat."],["His name is Tiger.","Il s'appelle Tiger."],["Tiger is orange and white.","Tiger est orange et blanc."],["He likes fish and milk.","Il aime le poisson et le lait."],["Tiger is my friend!","Tiger est mon ami !"]],
+ qs:[{q:"Comment s'appelle la petite fille ?",o:["Lucy","Tiger","Lily","Tom"],e:"« My name is Lucy. »"},{q:"Quel animal a-t-elle ?",o:["Un chat 🐱","Un chien 🐶","Un tigre 🐯","Un poisson 🐟"],e:"« I have got a cat. » Tiger est seulement son nom !"},{q:"De quelles couleurs est Tiger ?",o:["Orange et blanc","Noir et blanc","Orange et noir","Tout blanc"],e:"« Tiger is orange and white. »"},{q:"Qu'est-ce que Tiger aime ?",o:["Le poisson et le lait","Les pommes et le pain","Le fromage","Les carottes"],e:"« He likes fish and milk. »"}]},
+{id:"ens2",p:2,title:"Sam's family",emo:"👨‍👩‍👧‍👦",s:[["This is Sam. He is eight.","Voici Sam. Il a huit ans."],["This is his mother. She is a doctor.","Voici sa mère. Elle est médecin."],["This is his father. He is a cook.","Voici son père. Il est cuisinier."],["Sam has got a sister, Mia. She is five.","Sam a une sœur, Mia. Elle a cinq ans."],["And this is Grandma. She has got a big garden.","Et voici Mamie. Elle a un grand jardin."],["They are a happy family!","C'est une famille heureuse !"]],
+ qs:[{q:"Quel âge a Sam ?",o:["8 ans","5 ans","9 ans","10 ans"],e:"« He is eight. »"},{q:"Quel est le métier de la mère de Sam ?",o:["Médecin","Cuisinière","Enseignante","Pilote"],e:"« She is a doctor. »"},{q:"Comment s'appelle la sœur de Sam ?",o:["Mia","Lucy","Grandma","Emma"],e:"« Sam has got a sister, Mia. »"},{q:"Qu'est-ce que Mamie a ?",o:["Un grand jardin","Un gros chien","Une petite voiture","Une grande maison"],e:"« She has got a big garden. »"}]},
+{id:"ens3",p:3,title:"A picnic in the park",emo:"🧺",s:[["It is Saturday. The sun is shining.","C'est samedi. Le soleil brille."],["Ben and Lily go to the park for a picnic.","Ben et Lily vont au parc pour un pique-nique."],["Ben likes cheese sandwiches.","Ben aime les sandwichs au fromage."],["Lily doesn't like cheese. She likes strawberries.","Lily n'aime pas le fromage. Elle aime les fraises."],["Oh no! A dog takes Ben's sandwich!","Oh non ! Un chien prend le sandwich de Ben !"],["Ben laughs. Lily gives him some strawberries.","Ben rit. Lily lui donne des fraises."]],
+ qs:[{q:"Quel jour sommes-nous ?",o:["Samedi","Dimanche","Lundi","Vendredi"],e:"« It is Saturday. »"},{q:"Qu'est-ce que Lily n'aime pas ?",o:["Le fromage","Les fraises","Le parc","Les chiens"],e:"« Lily doesn't like cheese. »"},{q:"Qui prend le sandwich de Ben ?",o:["Un chien","Un oiseau","Lily","Un chat"],e:"« A dog takes Ben's sandwich! »"},{q:"Écoute. Que veut dire « Ben laughs » ?",say:"Ben laughs.",o:["Ben rit.","Ben pleure.","Ben mange.","Ben court."],e:"to laugh = rire."}]},
+{id:"ens4",p:4,title:"Where is my hat?",emo:"🎩",s:[["It's cold today. Tom wants his blue hat.","Il fait froid aujourd'hui. Tom veut son bonnet bleu."],["Is it in the box? No, it isn't.","Est-il dans la boîte ? Non."],["Is it under the bed? No, it isn't.","Est-il sous le lit ? Non."],["Is it on the chair? No, it isn't.","Est-il sur la chaise ? Non."],["Tom looks in the garden. There is the dog, next to the door.","Tom regarde dans le jardin. Voilà le chien, à côté de la porte."],["The dog is wearing the blue hat! It's cold for dogs too!","Le chien porte le bonnet bleu ! Il fait froid pour les chiens aussi !"]],
+ qs:[{q:"Pourquoi Tom veut-il son bonnet ?",o:["Parce qu'il fait froid","Parce qu'il pleut","Pour aller à une fête","Pour jouer au foot"],e:"« It's cold today. »"},{q:"De quelle couleur est le bonnet ?",o:["Bleu","Rouge","Vert","Noir"],e:"« his blue hat »"},{q:"Où Tom ne cherche-t-il PAS ?",o:["Dans le placard","Dans la boîte","Sous le lit","Sur la chaise"],e:"Il cherche in the box, under the bed, on the chair… mais pas dans un placard."},{q:"Qui porte le bonnet ?",o:["Le chien","Le chat","La sœur de Tom","Le papa de Tom"],e:"« The dog is wearing the blue hat! »"}]},
+{id:"ens5",p:5,title:"A rainy day in London",emo:"☔",s:[["Emma lives in London.","Emma habite à Londres."],["Today, it's raining, so Emma and her dad visit a museum.","Aujourd'hui il pleut, alors Emma et son papa visitent un musée."],["In the museum, there are dinosaurs!","Dans le musée, il y a des dinosaures !"],["There is a very big skeleton. It is longer than a bus!","Il y a un très grand squelette. Il est plus long qu'un bus !"],["Emma can't touch it, but she can take photos.","Emma ne peut pas le toucher, mais elle peut prendre des photos."],["After the museum, the sun comes out. Look! A rainbow over the River Thames!","Après le musée, le soleil revient. Regarde ! Un arc-en-ciel au-dessus de la Tamise !"]],
+ qs:[{q:"Où habite Emma ?",o:["À Londres","À Paris","À New York","À Sydney"],e:"« Emma lives in London. »"},{q:"Pourquoi vont-ils au musée ?",o:["Parce qu'il pleut","Parce qu'il neige","Parce que c'est son anniversaire","Parce qu'il fait trop chaud"],e:"« it's raining, so… » : so = donc, alors."},{q:"Que voit-on dans le musée ?",o:["Des dinosaures","Des tableaux","Des avions","Des robots"],e:"« there are dinosaurs! »"},{q:"Qu'est-ce qu'Emma a le droit de faire ?",o:["Prendre des photos","Toucher le squelette","Courir","Manger"],e:"« she can take photos » ; elle « can't touch it »."}]},
+{id:"ens6",p:6,title:"The school trip",emo:"🚌",s:[["Every Friday, Mrs Green's class goes on a trip.","Chaque vendredi, la classe de Mme Green part en sortie."],["This Friday, the bus leaves at half past eight.","Ce vendredi, le bus part à huit heures et demie."],["The children visit a farm. The farmer has got cows, pigs and sheep.","Les enfants visitent une ferme. Le fermier a des vaches, des cochons et des moutons."],["Jack wants to be a farmer. He loves animals.","Jack veut être fermier. Il adore les animaux."],["Olivia wants to be a vet. She helps a little lamb.","Olivia veut être vétérinaire. Elle aide un petit agneau."],["At four o'clock, the children go back to school. What a great day!","À quatre heures, les enfants rentrent à l'école. Quelle belle journée !"]],
+ qs:[{q:"Quel jour la classe part-elle en sortie ?",o:["Le vendredi","Le lundi","Le samedi","Le mercredi"],e:"« Every Friday »"},{q:"À quelle heure part le bus ?",o:["8 h 30","8 h 15","9 h 30","4 h"],e:"« half past eight » = 8 h 30."},{q:"Quel métier veut faire Olivia ?",o:["Vétérinaire","Fermière","Enseignante","Cuisinière"],e:"« Olivia wants to be a vet. »"},{q:"Écoute. Qu'est-ce que « a lamb » ?",say:"a little lamb",o:["Un agneau","Une lampe","Un lion","Une vache"],e:"a lamb = un agneau, le petit du mouton.",pr:"Le b final est muet : « lam »."}]},
+{id:"ens7",p:7,title:"Max, the clever sheepdog",emo:"🐕",s:[["Max is a sheepdog. He lives on a farm in Scotland.","Max est un chien de berger. Il vit dans une ferme en Écosse."],["Every morning, he gets up very early.","Chaque matin, il se lève très tôt."],["He runs faster than the wind and he never gets tired.","Il court plus vite que le vent et il n'est jamais fatigué."],["Today, Max is looking for a little sheep. It is lost in the hills.","Aujourd'hui, Max cherche un petit mouton. Il est perdu dans les collines."],["Max is listening… He can hear the sheep behind a big rock!","Max écoute… Il entend le mouton derrière un gros rocher !"],["The farmer is very happy. Max is the cleverest dog in Scotland!","Le fermier est très content. Max est le chien le plus malin d'Écosse !"]],
+ qs:[{q:"Où vit Max ?",o:["En Écosse","À Londres","En Irlande","Au pays de Galles"],e:"« on a farm in Scotland »"},{q:"Que fait Max aujourd'hui ?",o:["Il cherche un petit mouton perdu","Il dort toute la journée","Il joue avec un chat","Il va à l'école"],e:"« Max is looking for a little sheep. »"},{q:"Où est le mouton ?",o:["Derrière un gros rocher","Dans la rivière","Sous un arbre","Dans la ferme"],e:"« behind a big rock » : behind = derrière."},{q:"« He runs faster than the wind » veut dire…",say:"He runs faster than the wind.",o:["Il court plus vite que le vent.","Il court contre le vent.","Il a peur du vent.","Il court moins vite que le vent."],e:"faster than = plus vite que (fast → faster)."}]},
+{id:"ens8",p:8,title:"The Great Fire of London",emo:"🔥",s:[["In 1666, London was a big city with many wooden houses.","En 1666, Londres était une grande ville avec beaucoup de maisons en bois."],["On the 2nd of September, a fire started in a bakery in Pudding Lane.","Le 2 septembre, un incendie a commencé dans une boulangerie de Pudding Lane."],["The wind was strong, and the fire moved very fast from house to house.","Le vent était fort, et le feu est passé très vite de maison en maison."],["People carried their things to the River Thames and escaped on boats.","Les gens ont porté leurs affaires jusqu'à la Tamise et se sont enfuis en bateau."],["The fire lasted for about four days. It destroyed a large part of the city.","L'incendie a duré environ quatre jours. Il a détruit une grande partie de la ville."],["After the fire, London built new houses with bricks and stone.","Après l'incendie, Londres a construit de nouvelles maisons en briques et en pierre."]],
+ qs:[{q:"En quelle année a eu lieu le grand incendie ?",o:["1666","1066","1966","1616"],e:"« In 1666 »"},{q:"Où le feu a-t-il commencé ?",o:["Dans une boulangerie","Dans une église","Dans un château","Sur un bateau"],e:"« a fire started in a bakery »"},{q:"Pourquoi le feu s'est-il propagé si vite ?",o:["Les maisons étaient en bois et le vent était fort","Il faisait très chaud","Il n'y avait pas de rivière","Les gens dormaient"],e:"« wooden houses » et « The wind was strong »."},{q:"« escaped » est le passé de « escape ». Que veut dire ce verbe ?",say:"They escaped on boats.",o:["S'enfuir","Nager","Construire","Dormir"],e:"to escape = s'échapper, s'enfuir."}]},
+{id:"ens9",p:9,title:"One small step",emo:"🚀",s:[["On the 16th of July 1969, a huge rocket left the Earth.","Le 16 juillet 1969, une immense fusée a quitté la Terre."],["Three astronauts were inside: Neil Armstrong, Buzz Aldrin and Michael Collins.","Trois astronautes étaient à bord : Neil Armstrong, Buzz Aldrin et Michael Collins."],["Four days later, Neil and Buzz landed on the Moon in a small spacecraft called the Eagle.","Quatre jours plus tard, Neil et Buzz se sont posés sur la Lune dans un petit vaisseau appelé l'Aigle."],["Michael Collins stayed in orbit around the Moon.","Michael Collins est resté en orbite autour de la Lune."],["Neil Armstrong was the first person to walk on the Moon.","Neil Armstrong a été la première personne à marcher sur la Lune."],["Millions of people watched it on television. One day, will you go to the Moon too?","Des millions de gens l'ont regardé à la télévision. Un jour, iras-tu toi aussi sur la Lune ?"]],
+ qs:[{q:"Combien d'astronautes y avait-il dans la fusée ?",o:["3","2","4","1"],e:"« Three astronauts were inside »"},{q:"Qui est resté en orbite autour de la Lune ?",o:["Michael Collins","Neil Armstrong","Buzz Aldrin","Personne"],e:"« Michael Collins stayed in orbit »"},{q:"Comment s'appelait le petit vaisseau qui s'est posé sur la Lune ?",o:["The Eagle","The Rocket","The Moon","The Titanic"],e:"« a small spacecraft called the Eagle » : the Eagle = l'Aigle."},{q:"Écoute. Que veut dire cette question ?",say:"Will you go to the Moon too?",o:["Iras-tu toi aussi sur la Lune ?","Es-tu allé sur la Lune ?","Aimes-tu la Lune ?","Vois-tu la Lune ?"],e:"will + verbe = futur : Will you go…? = Iras-tu… ?"}]}
+];
+
+/* comptines : traditionnelles (domaine public) ou chants originaux ; n = mélodie (note/durée en temps) */
+const SONGS_EN=[
+{id:"twinkle",p:1,title:"Twinkle, Twinkle, Little Star",emo:"⭐",tempo:92,src:"Comptine traditionnelle (XIXe siècle)",fr:"Brille, brille, petite étoile, je me demande bien ce que tu es ! Tout là-haut au-dessus du monde, comme un diamant dans le ciel.",
+ lines:[["Twinkle, twinkle, little star,","C4 C4 G4 G4 A4 A4 G4/2"],["How I wonder what you are!","F4 F4 E4 E4 D4 D4 C4/2"],["Up above the world so high,","G4 G4 F4 F4 E4 E4 D4/2"],["Like a diamond in the sky.","G4 G4 F4 F4 E4 E4 D4/2"],["Twinkle, twinkle, little star,","C4 C4 G4 G4 A4 A4 G4/2"],["How I wonder what you are!","F4 F4 E4 E4 D4 D4 C4/2"]]},
+{id:"abc",p:1,title:"The Alphabet Song",emo:"🔤",tempo:96,src:"Chanson traditionnelle (sur l'air de « Ah ! vous dirai-je, maman »)",fr:"La chanson de l'alphabet : « Maintenant je connais mon ABC, la prochaine fois, chante avec moi ! » Écoute bien : en anglais, les lettres ne se disent pas comme en français.",
+ lines:[["A, B, C, D, E, F, G,","C4 C4 G4 G4 A4 A4 G4/2"],["H, I, J, K, L, M, N, O, P,","F4 F4 E4 E4 D4/.5 D4/.5 D4/.5 D4/.5 C4/2"],["Q, R, S, T, U, V,","G4 G4 F4/2 E4 E4 D4/2"],["W, X, Y and Z.","G4/.5 G4/.5 G4 F4/2 E4 E4 D4/2"],["Now I know my A, B, C,","C4 C4 G4 G4 A4 A4 G4/2"],["Next time won't you sing with me?","F4 F4 E4 E4 D4 D4 C4/2"]]},
+{id:"days",p:2,title:"Seven Days",emo:"📅",tempo:100,src:"Chant original de l'Archipel",fr:"Les sept jours de la semaine : lundi, mardi, mercredi, jeudi, vendredi aussi, samedi et dimanche : sept jours pour toi !",
+ lines:[["Monday, Tuesday, Wednesday,","C4 E4 G4 G4 E4 C4/2"],["Thursday, Friday too,","D4 F4 A4 A4 G4/2"],["Saturday and Sunday,","E4 E4 E4 F4 G4 G4/2"],["Seven days for you!","G4 F4 E4 D4 C4/2"]]},
+{id:"macdonald",p:2,title:"Old MacDonald Had a Farm",emo:"🐮",tempo:110,src:"Comptine traditionnelle",fr:"Le vieux MacDonald avait une ferme. Dans sa ferme, il avait une vache : meuh meuh par-ci, meuh meuh par-là ! Puis un canard : coin-coin ! En anglais, la vache fait « moo » et le canard « quack ».",
+ lines:[["Old MacDonald had a farm,","G4 G4 G4 D4 E4 E4 D4/2"],["E-I-E-I-O!","B4 B4 A4 A4 G4/2"],["And on that farm he had a cow,","D4 G4 G4 G4 D4 E4 E4 D4/2"],["E-I-E-I-O!","B4 B4 A4 A4 G4/2"],["With a moo moo here, and a moo moo there,","D4/.5 D4/.5 G4 G4 G4/2 D4/.5 D4/.5 G4 G4 G4/2"],["Here a moo, there a moo, everywhere a moo moo,","G4/.5 G4/.5 G4 G4/.5 G4/.5 G4 G4/.5 G4/.5 G4/.5 G4/.5 G4 G4"],["Old MacDonald had a farm,","G4 G4 G4 D4 E4 E4 D4/2"],["E-I-E-I-O!","B4 B4 A4 A4 G4/2"],["And on that farm he had a duck,","D4 G4 G4 G4 D4 E4 E4 D4/2"],["E-I-E-I-O!","B4 B4 A4 A4 G4/2"],["With a quack quack here, and a quack quack there,","D4/.5 D4/.5 G4 G4 G4/2 D4/.5 D4/.5 G4 G4 G4/2"],["Here a quack, there a quack, everywhere a quack quack,","G4/.5 G4/.5 G4 G4/.5 G4/.5 G4 G4/.5 G4/.5 G4/.5 G4/.5 G4 G4"],["Old MacDonald had a farm,","G4 G4 G4 D4 E4 E4 D4/2"],["E-I-E-I-O!","B4 B4 A4 A4 G4/2"]]},
+{id:"colours",p:3,title:"The Colour Song",emo:"🎨",tempo:100,src:"Chant original de l'Archipel",fr:"Rouge est la pomme, jaune le soleil, vert est l'herbe où courent les lapins, bleu est le ciel et la mer si vaste, blancs sont les nuages qui flottent dehors.",
+ lines:[["Red is the apple, yellow the sun,","C4 C4 E4 G4 G4 E4 G4 E4 C4/2"],["Green is the grass where the rabbits run,","D4 D4 F4 A4 A4 F4 A4 F4 D4/2"],["Blue is the sky and the sea so wide,","E4 E4 G4 C5 C5 G4 C5 A4 G4/2"],["White are the clouds that float outside.","G4 F4 E4 D4 E4 F4 D4 C4/2"]]},
+{id:"london",p:4,title:"London Bridge Is Falling Down",emo:"🌉",tempo:104,src:"Comptine traditionnelle",fr:"Le pont de Londres s'écroule, s'écroule, s'écroule… ma belle dame ! Une très vieille comptine sur l'un des ponts de Londres.",
+ lines:[["London Bridge is falling down,","G4/1.5 A4/.5 G4 F4 E4 F4 G4/2"],["Falling down, falling down,","D4 E4 F4/2 E4 F4 G4/2"],["London Bridge is falling down,","G4/1.5 A4/.5 G4 F4 E4 F4 G4/2"],["My fair lady!","D4/2 G4/2 E4 C4/2"]]},
+{id:"row",p:5,title:"Row, Row, Row Your Boat",emo:"🚣",tempo:100,src:"Comptine traditionnelle (XIXe siècle)",fr:"Rame, rame, rame ton bateau, doucement le long du ruisseau. Joyeusement, joyeusement… la vie n'est qu'un rêve !",
+ lines:[["Row, row, row your boat,","C4 C4 C4/.75 D4/.25 E4"],["Gently down the stream.","E4/.75 D4/.25 E4/.75 F4/.25 G4/2"],["Merrily, merrily, merrily, merrily,","C5/.33 C5/.33 C5/.34 G4/.33 G4/.33 G4/.34 E4/.33 E4/.33 E4/.34 C4/.33 C4/.33 C4/.34"],["Life is but a dream.","G4/.75 F4/.25 E4/.75 D4/.25 C4/2"]]},
+{id:"birthday",p:3,title:"Happy Birthday",emo:"🎂",tempo:96,src:"Chanson traditionnelle (domaine public)",fr:"Joyeux anniversaire ! Chante-la pour quelqu'un de ta famille : la chanson dit son prénom.",
+ lines:[["Happy birthday to you,","G4/.75 G4/.25 A4 G4 C5 B4/2"],["Happy birthday to you,","G4/.75 G4/.25 A4 G4 D5 C5/2"],["Happy birthday, dear {name},","G4/.75 G4/.25 G5 E5 C5 B4 A4/2"],["Happy birthday to you!","F5/.75 F5/.25 E5 C5 D5 C5/2"]]}
+];
+
+/* laboratoire des sons */
+const PRON_EN=[
+{id:"th1",emo:"👅",t:"th qui souffle",b:"Bout de la langue entre les dents, puis souffle sans faire vibrer ta voix. Comme un serpent… qui aurait la langue dehors !",w:["three","thank you","think","mouth","bath"],pairs:[["three","tree"],["think","sink"],["thin","tin"],["mouth","mouse"]]},
+{id:"th2",emo:"🐝",t:"th qui vibre",b:"Même position (langue entre les dents), mais cette fois ta voix vibre, comme une abeille. On l'entend dans les petits mots très fréquents : the, this, that, mother.",w:["the","this","that","mother","brother"]},
+{id:"h",emo:"🌬️",t:"Le h soufflé",b:"Souffle un peu d'air chaud, comme pour faire de la buée sur une vitre, juste avant la voyelle. Sans le h, le mot change de sens !",w:["hello","house","happy","horse","hat"],pairs:[["hair","air"],["heat","eat"],["hill","ill"],["hat","at"]]},
+{id:"ee",emo:"🐑",t:"i court et i long",b:"Le i court (ship, sit) est bref et un peu ouvert, presque « é ». Le i long (sheep, seat) est un « i » qu'on tient longtemps en souriant. Mouton ou bateau ? Tout dépend de la longueur !",w:["ship","sheep","sit","seat","chip","cheap"],pairs:[["ship","sheep"],["sit","seat"],["live","leave"],["chip","cheap"]]},
+{id:"r",emo:"🐶",t:"Le r anglais",b:"Le r anglais ne se fait pas dans la gorge. Recule un peu le bout de la langue sans toucher le palais, et arrondis les lèvres. À la fin d'un mot, en anglais britannique, on ne l'entend presque pas : car, star.",w:["red","rabbit","green","three","car"]},
+{id:"a",emo:"🐈",t:"Le a de cat",b:"Le a de cat, hat, apple est entre « a » et « è » : ouvre grand la bouche en souriant. Le u de cup, bus ressemble plutôt à un « a » court. Le e de bed est un « è ».",w:["cat","hat","apple","cup","bus","bed"],pairs:[["cap","cup"],["bed","bad"]]},
+{id:"long",emo:"🎵",t:"Les voyelles longues",b:"Certaines voyelles se tiennent longtemps, comme une note de musique : car (aa), door (oo), blue (ouou), school, moon. Ne les coupe pas trop vite !",w:["car","door","blue","school","moon"]},
+{id:"silent",emo:"🤫",t:"Les lettres muettes",b:"Elles s'écrivent mais ne se prononcent pas : le k de knife, le w de write, le b de climb, le s de island, le h de hour, le d de Wednesday.",w:["knife","write","climb","island","hour","Wednesday"]},
+{id:"stress",emo:"🥁",t:"L'accent tonique",b:"Dans chaque mot, une syllabe est plus forte. Tape dans tes mains sur elle : ba-NA-na, com-PU-ter, E-le-phant. Et pour les nombres : four-TEEN (14) mais FOR-ty (40) !",w:["banana","computer","elephant","fourteen","forty"],pairs:[["thirteen","thirty"],["fourteen","forty"],["fifteen","fifty"]]},
+{id:"ed",emo:"⏪",t:"La fin -ed",b:"Trois façons de dire -ed : « id » après t ou d (wanted), « t » après un son dur comme k, p, s, ch (walked, jumped), « d » dans les autres cas (played).",w:["wanted","needed","walked","jumped","played"],pairs:[["walked","wanted"]]}
+];
+
+/* phrases à répéter, par palier ; {name} = prénom de l'enfant */
+const REPEAT_EN=[
+{p:1,t:"Hello! My name is {name}.",f:"Bonjour ! Je m'appelle {name}.",pr:"Souffle le h de hello !"},
+{p:1,t:"Thank you very much!",f:"Merci beaucoup !",pr:"th : langue entre les dents."},
+{p:1,t:"Good morning!",f:"Bonjour ! (le matin)"},
+{p:1,t:"I'm fine, thank you.",f:"Je vais bien, merci."},
+{p:1,t:"Red, yellow, green and blue.",f:"Rouge, jaune, vert et bleu.",pr:"ee de green : un « i » qu'on tient."},
+{p:2,t:"I'm eight years old.",f:"J'ai huit ans.",pr:"eight se dit « eït »."},
+{p:2,t:"This is my mother.",f:"Voici ma mère.",pr:"th qui vibre dans this et mother."},
+{p:2,t:"How are you?",f:"Comment vas-tu ?",pr:"Souffle le h de how."},
+{p:2,t:"Good night!",f:"Bonne nuit !"},
+{p:3,t:"I like strawberries.",f:"J'aime les fraises."},
+{p:3,t:"I don't like cheese.",f:"Je n'aime pas le fromage.",pr:"ee long dans cheese."},
+{p:3,t:"Have you got a pet?",f:"As-tu un animal de compagnie ?",pr:"Souffle le h de have."},
+{p:3,t:"Happy birthday!",f:"Joyeux anniversaire !",pr:"Deux h soufflés et un th : happy birthday !"},
+{p:4,t:"Where is my hat?",f:"Où est mon chapeau ?"},
+{p:4,t:"The cat is under the bed.",f:"Le chat est sous le lit.",pr:"the : langue entre les dents."},
+{p:4,t:"I'm wearing a blue coat.",f:"Je porte un manteau bleu."},
+{p:5,t:"It's sunny today!",f:"Il fait beau aujourd'hui !"},
+{p:5,t:"Can you swim? Yes, I can!",f:"Sais-tu nager ? Oui !"},
+{p:5,t:"There are three birds in the tree.",f:"Il y a trois oiseaux dans l'arbre.",pr:"three et tree : écoute bien la différence !"},
+{p:6,t:"It's half past three.",f:"Il est trois heures et demie.",pr:"Souffle le h de half ; le l est muet."},
+{p:6,t:"I want to be an astronaut.",f:"Je veux être astronaute."},
+{p:6,t:"She plays tennis on Saturdays.",f:"Elle joue au tennis le samedi."},
+{p:7,t:"I'm reading a book.",f:"Je suis en train de lire un livre."},
+{p:7,t:"My brother is taller than me.",f:"Mon frère est plus grand que moi."},
+{p:7,t:"I get up at seven o'clock.",f:"Je me lève à sept heures."},
+{p:8,t:"Yesterday, I went to the park.",f:"Hier, je suis allé(e) au parc."},
+{p:8,t:"Where did you go last summer?",f:"Où es-tu allé(e) l'été dernier ?"},
+{p:8,t:"I played with my friends.",f:"J'ai joué avec mes amis.",pr:"played : le -ed se dit « d »."},
+{p:9,t:"I'm going to visit London.",f:"Je vais visiter Londres."},
+{p:9,t:"It will be sunny tomorrow.",f:"Il fera beau demain."},
+{p:9,t:"She sells seashells by the seashore.",f:"Elle vend des coquillages au bord de la mer. (virelangue !)",pr:"Un virelangue : alterne bien « s » et « sh »."},
+{p:9,t:"Three thousand three hundred and thirty-three.",f:"Trois mille trois cent trente-trois.",pr:"Un défi pour le th : langue entre les dents à chaque fois !"}
+];
+
 
 /* =====================================================================
    v2.0 — GÉNÉRATEURS CM1 / CM2 (paliers 4 à 9)
@@ -1959,7 +2252,7 @@ const _playScreen2=playScreen;
 playScreen=function(){
   if(run&&run.phase!=="read"){const it=run.items[run.i];
     if(it&&it.ls&&LESSONS[it.ls]&&!S.lessons[it.ls]&&!it.res){const w=run.w==="defi"?{name:"Défi surprise",emo:"🎲",col:"#db2777",soft:"#fce7f3"}:W(run.w);return `<div class="playhead" style="--c:${w.col};--s:${w.soft}"><span>${w.emo} ${headLabel()}</span>${progressDots()}</div>`+lessonHTML(it.ls)}}
-  let h=_playScreen2();if(run&&run.track)h=h.replace(/ · niveau \d+/,` · ${headLabel()}`);return h};
+  let h=_playScreen2();if(run&&run.track){const tr=TRACKS[run.track];h=h.replace(/ · niveau \d+/,` · ${tr.w==="monde"?tr.name+" · ":""}${VEH[run.L][0]} palier ${run.L}`)}return h};
 function headLabel(){if(!run||!run.track)return(run.w==="defi"?"Défi surprise":W(run.w).name)+(run.w==="defi"?"":" · niveau "+run.L);const tr=TRACKS[run.track];return `${run.track==="sci"||run.track==="his"||run.track==="geo"?tr.name:W(run.w).name} · ${VEH[run.L][0]} palier ${run.L}`}
 
 /* ---- saisie des nombres décimaux (virgule) ---- */
@@ -1983,7 +2276,7 @@ document.addEventListener("keydown",e=>{if(view.s!=="play"||!run)return;if(e.key
 const _finish=finish;
 finish=function(){
   if(!run.track)return _finish();
-  run.finished=true;const t=run.track,p=run.L,n=run.items.length,st=run.items.filter(i=>i.res==="star").length,ratio=st/n;S.sessions++;
+  run.finished=true;const t=run.track,p=run.L,n=run.items.filter(i=>!i.free).length||1,st=run.items.filter(i=>i.res==="star").length,ratio=st/n;S.sessions++;
   S.plays[t+":"+p]=(S.plays[t+":"+p]||0)+1;S.pbest[t+":"+p]=Math.max(S.pbest[t+":"+p]||0,ratio);S.best[t+p]=Math.max(S.best[t+p]||0,ratio);S.visited[run.w]=1;
   if(run.text)S.readTexts[run.text.id]=(S.readTexts[run.text.id]||0)+1;
   run.promo=null;run.suggestBack=false;
@@ -1998,9 +2291,9 @@ finish=function(){
 const _resultsScreen=resultsScreen;
 resultsScreen=function(){
   if(!run.track)return _resultsScreen();
-  const n=run.items.length,st=run.st,r=run.ratio,m=medalOf(r),t=run.track,p=run.L;
+  const n=run.items.filter(i=>!i.free).length,st=run.st,r=run.ratio,m=medalOf(r),t=run.track,p=run.L;
   const msg=run.promo?`Bravo ! Tu montes à bord ${VEH[run.promo][2]} ${VEH[run.promo][0]} : palier ${run.promo} débloqué !`:r>=.85?"Médaille d'or ! Quel talent !":r>=.6?`Encore un petit effort : 80 % d'étoiles pour monter à bord ${p<9?VEH[p+1][2]:"du vaisseau suivant"} !`:"Chaque partie te fait progresser. On recommence ?";
-  return `<div class="card results pop">${run.promo?`<div class="promo"><span>${VEH[p][0]}</span><b>➜</b><span class="big">${VEH[run.promo][0]}</span></div>`:`<div class="medal">${m}</div>`}<h2>${st} étoile${st>1?"s":""} sur ${n}</h2><div class="starsrow">${run.items.map(i=>`<span>${i.res==="star"?"⭐":"☆"}</span>`).join("")}</div>${bubble("party",msg,100)}
+  return `<div class="card results pop">${run.promo?`<div class="promo"><span>${VEH[p][0]}</span><b>➜</b><span class="big">${VEH[run.promo][0]}</span></div>`:`<div class="medal">${m}</div>`}<h2>${st} étoile${st>1?"s":""} sur ${n}</h2><div class="starsrow">${run.items.filter(i=>!i.free).map(i=>`<span>${i.res==="star"?"⭐":"☆"}</span>`).join("")}</div>${bubble("party",msg,100)}
   ${run.newBadges.length?`<div class="newb"><h3>Nouveau trophée !</h3>${run.newBadges.map(b=>`<div class="badge on pop"><span>${b.e}</span><b>${b.t}</b><small>${b.d}</small></div>`).join("")}</div>`:""}
   ${run.suggestBack?`<p class="small">Ce palier est coriace : tu peux t'entraîner un peu au palier ${p-1}, puis revenir.</p>`:""}
   <div class="rbtns">${run.promo?`<button class="big go alt" onclick="startTrack('${t}',${run.promo})">${VEH[run.promo][0]} Palier ${run.promo} ➜</button>`:""}<button class="big go" onclick="startTrack('${t}',${p})">🔁 Rejouer</button>${run.suggestBack?`<button class="big ghost" onclick="startTrack('${t}',${p-1})">↩︎ Palier ${p-1}</button>`:""}<button class="big ghost" onclick="go('levels',{w:'${run.w}'})">🪜 Les paliers</button><button class="big ghost" onclick="go('map')">🏝️ L'archipel</button></div></div>`};
@@ -2014,6 +2307,238 @@ startDefi=function(){sClick();const P=t=>S.pal[t]||1;
 /* ---- trophées des paliers ---- */
 BADGES.push({id:"cap6",e:"✈️",t:"Pilote de ligne",d:"Atteindre le palier 7 dans une île"},{id:"cap9",e:"🛸",t:"Explorateur de l'espace",d:"Atteindre le palier 9 dans une île"});
 (function(){const b=BADGES.find(x=>x.id==="summit");if(b){b.t="Grand large";b.d="Atteindre le palier 4 dans une île";b.e="🛳️"}})();
+
+/* =====================================================================
+   v2.1 — LE PORT DES LANGUES (anglais) : voix anglaise, générateurs,
+   histoires, comptines, laboratoire des sons, « répète et compare »
+   ===================================================================== */
+WORLDS.splice(WORLDS.findIndex(w=>w.id==="sport"),0,{id:"en",name:"Le Port des Langues",emo:"⚓",col:"#0369a1",soft:"#e0f2fe",desc:"Anglais : écouter, parler, lire, chanter"});
+TRACKS.en={w:"en",name:"Anglais",emo:"🇬🇧"};
+Object.assign(LESSONS,LESSONS_EN);
+Object.assign(SKILLS,{en_voc:"Vocabulaire anglais",en_dial:"Dialogues en anglais",en_gram:"Grammaire anglaise",en_cult:"Culture anglophone",en_pron:"Sons de l'anglais",en_ecoute:"Écoute en anglais",en_maths:"Maths en anglais",en_sci:"Sciences en anglais",en_lire:"Lecture en anglais"});
+Object.assign(HINTS,{en_voc:"Réécoute le mot avec 🔊 et pense à un mot français qui lui ressemble… mais attention aux faux amis !",en_dial:"Réécoute avec 🐢 : cherche les petits mots que tu connais (what, where, how, who…).",en_gram:"Relis la petite leçon dans ton carnet 📒 : la règle t'aidera.",en_cult:"Fais confiance à ce que tu sais du monde, et élimine les réponses impossibles.",en_pron:"Écoute encore avec 🐢 et concentre-toi sur le tout début et la toute fin du mot.",en_ecoute:"Appuie sur 🐢 pour entendre plus lentement, et cherche les mots que tu connais.",en_maths:"Réécoute les nombres un par un avec 🐢. Plus = plus, minus = moins, times = fois.",en_sci:"Cherche les mots qui ressemblent au français : water, plants…",en_lire:"Relis l'histoire : la réponse s'y trouve !"});
+const normTxt=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+POOLS.en=EN.map((q,i)=>{const x=Object.assign({id:"en"+i},q);if(x.say&&!x.keepSay&&normTxt(x.o[0]).length>1&&normTxt(x.say).includes(normTxt(x.o[0]))){x.ansSay=x.say;delete x.say}return x});
+function palInit(){S.pal=S.pal||{};S.palMax=S.palMax||{};Object.keys(TRACKS).forEach(t=>{if(!S.pal[t])S.pal[t]=1;if(!S.palMax[t])S.palMax[t]=S.pal[t]});S.pbest=S.pbest||{};S.lessons=S.lessons||{};S.low=S.low||{};S.songs=S.songs||{};S.enRep=S.enRep||0}
+palInit();save();
+
+/* ---------------- voix anglaise ---------------- */
+function enVoices(){try{return speechSynthesis.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang))}catch(e){return[]}}
+const BADVOICE=/novelty|bells|bad news|good news|boing|bubbles|cellos|whisper|zarvox|trinoids|jester|organ|superstar|wobble|albert|bahh|hysterical|deranged|pipe|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/i;
+function enVoice(){const vs=enVoices();if(!vs.length)return null;if(S.enVoice){const v=vs.find(v=>v.voiceURI===S.enVoice);if(v)return v}
+  const sc=v=>(/en[-_]GB/i.test(v.lang)?4:/en[-_]US/i.test(v.lang)?2:0)+(/premium|enhanced|améliorée|neural/i.test(v.voiceURI+" "+v.name)?6:0)+(v.localService?1:0)-(BADVOICE.test(v.name)?20:0);
+  return vs.slice().sort((a,b)=>sc(b)-sc(a))[0]}
+try{speechSynthesis.addEventListener("voiceschanged",()=>{if(view.s==="parents"||(view.s==="levels"&&view.w==="en"&&!view.sub))render()})}catch(e){}
+function speakEN(t,o){o=o||{};let done=false;const fin=()=>{if(done)return;done=true;if(o.onend)o.onend()};
+  try{if(!canSpeak())return fin();const txt=String(t).replace(/\{name\}/g,S.name||"friend");const u=new SpeechSynthesisUtterance(txt);const v=enVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang="en-GB";
+    u.rate=o.rate||S.enRate||.9;if(o.onstart)u.onstart=o.onstart;u.onend=fin;u.onerror=fin;
+    if(!o.queue)speechSynthesis.cancel();speechSynthesis.speak(u);
+    if(o.onend)setTimeout(fin,2500+txt.length*150/u.rate)}catch(e){fin()}}
+function enAgain(){const it=run&&run.items[run.i];if(it)speakEN(it.hear||it.ansSay||it.say)}
+
+/* ---------------- nombres en anglais ---------------- */
+const NUM1=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function enNum(n){if(n<20)return NUM1[n];if(n<100)return TENS[Math.floor(n/10)]+(n%10?"-"+NUM1[n%10]:"");if(n<1000)return NUM1[Math.floor(n/100)]+" hundred"+(n%100?" and "+enNum(n%100):"");const k=Math.floor(n/1000),r=n%1000;return enNum(k)+" thousand"+(r?(r<100?" and ":" ")+enNum(r):"")}
+const ORD1={1:"first",2:"second",3:"third",5:"fifth",8:"eighth",9:"ninth",12:"twelfth"};
+function enOrd(n){if(n<20)return ORD1[n]||NUM1[n]+"th";if(n%10===0)return TENS[n/10].replace(/y$/,"ieth");return TENS[Math.floor(n/10)]+"-"+enOrd(n%10)}
+const MONTHS_EN=["January","February","March","April","May","June","July","August","September","October","November","December"],MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const RR=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function distinctOpts(ans,cands,n){const s=new Set([String(ans)]),out=[String(ans)];for(const c of cands){const x=String(c);if(out.length>=n)break;if(!s.has(x)){s.add(x);out.push(x)}}return out}
+function numNear(n,lo,hi,k){const c=[];for(let d=1;c.length<12&&d<40;d++){if(n+d<=hi)c.push(n+d);if(n-d>=lo)c.push(n-d)}return shuffle(c.slice(0,6)).slice(0,k)}
+const clockE=(h,half)=>String.fromCodePoint((half?0x1F55C:0x1F550)+((h+11)%12));
+
+/* ---------------- générateurs ---------------- */
+function vocPal(p){const r=Math.random();if(r<.65||p===1)return Math.min(p,9);if(r<.92)return RR(Math.max(1,p-3),p-1);return Math.min(9,p+1)}
+function vocPick(p){const q=vocPal(p);const c=VOC.filter(v=>v[3]===q);return pick(c.length?c:VOC)}
+function vocDistract(w,k,field){const near=shuffle(VOC.filter(v=>v!==w&&Math.abs(v[3]-w[3])<=2&&v[2]!==w[2]&&v[1]!==w[1]&&v[0]!==w[0]));const out=[],seen=new Set([w[field]]);for(const v of near){if(out.length>=k)break;if(!seen.has(v[field])){seen.add(v[field]);out.push(v)}}return out}
+function gListen(p){const w=vocPick(p);return{p:w[3],sk:"en_ecoute",q:"Écoute bien. Quelle image correspond au mot ?",say:w[0],hear:w[0],o:[w[2]].concat(vocDistract(w,3,2).map(d=>d[2])),pics:true,e:`« ${w[0]} » veut dire « ${w[1]} » ${w[2]}.`,pr:w[4]||null}}
+function gMeaning(p){const w=vocPick(p);return{p:w[3],sk:"en_voc",q:`Écoute. Que veut dire « ${w[0]} » ?`,say:w[0],o:[w[1]].concat(vocDistract(w,3,1).map(d=>d[1])),e:`« ${w[0]} » = ${w[1]} ${w[2]}`,pr:w[4]||null}}
+function gWord(p){const w=vocPick(p);return{p:w[3],sk:"en_voc",q:`Comment dit-on « ${w[1]} » en anglais ?`,v:w[2],o:[w[0]].concat(vocDistract(w,3,0).map(d=>d[0])),ansSay:w[0],e:`${w[2]} ${w[1]} se dit « ${w[0]} ».`,pr:w[4]||null}}
+const PRON_TIP={th:"th : le bout de la langue entre les dents, puis on souffle.",h:"Le h se souffle, comme de la buée sur une vitre.",ee:"Le « i » long se tient en souriant ; le « i » court est bref.",a:"Écoute bien la voyelle du milieu : c'est elle qui change tout.",stress:"-teen : la fin est forte ; -ty : c'est le début qui est fort.",ed:"Après t ou d, la fin -ed se dit « id »."};
+function gPair(p){const all=PAIRS_EN.filter(x=>x.p<=p),rec=all.filter(x=>x.p>=p-2);const pr=pick(rec.length?rec:all);const a=Math.random()<.5,w=a?pr.a:pr.b,o=a?pr.b:pr.a;
+  return{p:pr.p,sk:"en_pron",q:"Écoute bien : quel mot entends-tu ?",say:w,hear:w,o:[w,o],e:`Tu as entendu « ${w} » (${a?pr.fa:pr.fb}). L'autre mot, « ${o} », veut dire « ${a?pr.fb:pr.fa} ».`,pr:PRON_TIP[pr.k]}}
+function gMath(p){
+  if(p<=2){const n=p===1?RR(0,10):RR(11,20);return{p,sk:"en_maths",ls:p===1?"en_numbers":"en_teens",q:"Écoute. Quel nombre entends-tu ?",say:enNum(n),hear:enNum(n),o:distinctOpts(n,numNear(n,p===1?0:10,p===1?10:20,3),4),e:`« ${enNum(n)} » = ${n}.`}}
+  if(p===3){const a=RR(2,10),b=RR(2,10);return{p,sk:"en_maths",ls:"en_plus",q:"Écoute le calcul et tape le résultat.",say:`What is ${enNum(a)} plus ${enNum(b)}?`,hear:`What is ${enNum(a)} plus ${enNum(b)}?`,input:true,ans:a+b,e:`« ${enNum(a)} plus ${enNum(b)} equals ${enNum(a+b)} » : ${a} + ${b} = ${a+b}.`}}
+  if(p===4){if(Math.random()<.5){const k=RR(3,9),n=Math.random()<.5?10+k:10*k;return{p,sk:"en_maths",ls:"en_tens",q:"Écoute bien la fin du nombre. Lequel entends-tu ?",say:enNum(n),hear:enNum(n),o:distinctOpts(n,[n===10+k?10*k:10+k].concat(numNear(n,10,99,4)),4),e:`« ${enNum(n)} » = ${n}. -teen : la fin est forte ; -ty : le début est fort.`}}
+    const n=RR(21,99),sw=(n%10)*10+Math.floor(n/10);return{p,sk:"en_maths",ls:"en_tens",q:"Écoute. Quel nombre entends-tu ?",say:enNum(n),hear:enNum(n),o:distinctOpts(n,[sw>=10&&sw!==n?sw:n+10,n+10<100?n+10:n-10,n-1,n+1],4),e:`« ${enNum(n)} » = ${n}.`}}
+  if(p===5){if(Math.random()<.6){const h=RR(1,12),half=Math.random()<.5;const say=half?`It's half past ${enNum(h)}.`:`It's ${enNum(h)} o'clock.`;const h2=h%12+1;
+      return{p,sk:"en_maths",ls:"en_time",q:"Écoute. Quelle horloge montre cette heure ?",say,hear:say,o:distinctOpts(clockE(h,half),[clockE(h,!half),clockE(h2,half),clockE(h2,!half),clockE((h+10)%12+1,half)],4),pics:true,e:half?`half past ${enNum(h)} = la demie après ${h} heure${h>1?"s":""} : ${h} h 30.`:`${enNum(h)} o'clock = ${h} heure${h>1?"s":""} pile.`}}
+    const a=RR(20,60),b=RR(5,19);return{p,sk:"en_maths",ls:"en_plus",q:"Écoute le calcul et tape le résultat.",say:`What is ${enNum(a)} minus ${enNum(b)}?`,hear:`What is ${enNum(a)} minus ${enNum(b)}?`,input:true,ans:a-b,e:`${a} − ${b} = ${a-b} : « ${enNum(a)} minus ${enNum(b)} equals ${enNum(a-b)} ».`}}
+  if(p===6){if(Math.random()<.55){const a=RR(2,10),b=RR(2,10);return{p,sk:"en_maths",ls:"en_plus",q:"Écoute le calcul et tape le résultat.",say:`What is ${enNum(a)} times ${enNum(b)}?`,hear:`What is ${enNum(a)} times ${enNum(b)}?`,input:true,ans:a*b,e:`times = fois : ${a} × ${b} = ${a*b}.`}}
+    const h=RR(1,12),pr=h===1?12:h-1,past=Math.random()<.5,say=past?`It's quarter past ${enNum(h)}.`:`It's quarter to ${enNum(h)}.`,F=(x,m)=>`${x} h ${m}`;
+    return{p,sk:"en_maths",ls:"en_time",q:"Écoute. Quelle heure est-il ?",say,hear:say,o:past?[F(h,15),F(h,45),F(pr,45),F(h,30)]:[F(pr,45),F(h,45),F(h,15),F(pr,15)],e:past?`quarter past ${enNum(h)} = le quart après ${h} h : ${h} h 15.`:`quarter to ${enNum(h)} = ${h} h moins le quart : ${pr} h 45.`}}
+  if(p===7){if(Math.random()<.6){const a=RR(1,9),c=pick([10,20,25,30,40,50,60,75,80,90]),P=(x,y)=>"£"+x+"."+String(y).padStart(2,"0");const say=`It costs ${enNum(a)} pound${a>1?"s":""} ${enNum(c)}.`;
+      return{p,sk:"en_maths",ls:"en_money",q:"Écoute. Combien ça coûte ?",say,hear:say,o:distinctOpts(P(a,c),[P(a,c===50?15:c===15?50:(c+10)%100||5),P(a+1,c),P(a+10,c),P(a,(c+5)%100)],4),e:`${enNum(a)} pound${a>1?"s":""} ${enNum(c)} = ${P(a,c)} (${a} livre${a>1?"s":""} et ${c} pence).`}}
+    const k=RR(3,9),n=Math.random()<.5?10+k:10*k;return{p,sk:"en_maths",ls:"en_tens",q:"Écoute bien. Quel nombre entends-tu ?",say:enNum(n),hear:enNum(n),o:distinctOpts(n,[n===10+k?10*k:10+k,n+1,n-1,n+10],4),e:`« ${enNum(n)} » = ${n}.`}}
+  if(p===8){if(Math.random()<.55){const n=RR(101,999),h=Math.floor(n/100),t=Math.floor(n/10)%10,u=n%10,sw=h*100+u*10+t;return{p,sk:"en_maths",q:"Écoute. Quel nombre entends-tu ?",say:enNum(n),hear:enNum(n),o:distinctOpts(n,[sw,n+100>999?n-100:n+100,n+10>999?n-10:n+10,n-1],4),e:`« ${enNum(n)} » = ${n}. Les Britanniques disent « and » après les centaines.`}}
+    const a=RR(30,99),b=RR(11,a-10);return{p,sk:"en_maths",q:"Écoute le calcul et tape le résultat.",say:`What is ${enNum(a)} minus ${enNum(b)}?`,hear:`What is ${enNum(a)} minus ${enNum(b)}?`,input:true,ans:a-b,e:`${a} − ${b} = ${a-b}.`}}
+  if(Math.random()<.5){const kind=RR(0,2);let n,ans,txt;if(kind===0){n=RR(5,50)*2;ans=n/2;txt=`half of ${enNum(n)}`}else if(kind===1){n=RR(2,12)*4;ans=n/4;txt=`a quarter of ${enNum(n)}`}else{n=RR(2,10)*4;ans=n/4*3;txt=`three quarters of ${enNum(n)}`}
+    return{p:9,sk:"en_maths",ls:"en_fractions",q:"Écoute la question et tape le résultat.",say:`What is ${txt}?`,hear:`What is ${txt}?`,input:true,ans,e:`« ${txt} » = ${ans}.`}}
+  const d=RR(1,31),m=RR(0,11),fr=x=>(x===1?"1er":x)+" "+MOIS[m];const say=`the ${enOrd(d)} of ${MONTHS_EN[m]}`;
+  return{p:9,sk:"en_maths",ls:"en_ordinal",q:"Écoute. Quelle date entends-tu ?",say,hear:say,o:distinctOpts(fr(d),[d<31?fr(d+1):fr(d-1),d>2?fr(d-2):fr(d+3),d+10<=31?fr(d+10):fr(d-10),fr(d===3?13:3)],4),e:`« ${say} » = le ${fr(d)}.`}}
+function gRepeat(p){const c=REPEAT_EN.filter(r=>r.p===p||(r.p===p-1&&Math.random()<.35));const r=pick(c.length?c:REPEAT_EN.filter(r=>r.p<=p));const nm=S.name||"friend";
+  return{type:"repeat",free:true,sk:"en_parler",q:"Écoute, puis répète à voix haute !",say:r.t.replace("{name}",nm),fr:r.f.replace("{name}",nm),pr:r.pr||null,res:null,tries:0,wrong:[],buf:"",pl:r.p}}
+function normEN(q){const it=normQ(q);it.ls=q.ls||null;it.pl=q.p;it.say=q.say||null;it.pr=q.pr||null;it.hear=q.hear||null;it.ansSay=q.ansSay||null;it.pics=!!q.pics;return it}
+function enrich(it){const q=POOLS.en.find(x=>x.id===it.id);if(q){it.say=q.say||null;it.ansSay=q.ansSay||null;it.pr=q.pr||null;it.pl=q.p}return it}
+
+/* ---------------- construction d'une partie d'anglais ---------------- */
+const _buildTrackEN=buildTrack;
+buildTrack=function(t,p){if(t!=="en")return _buildTrackEN(t,p);
+  const pp=()=>{const r=Math.random();return r<.7?p:r<.9?Math.max(1,p-1):Math.min(9,p+1)};
+  let items=[gListen(p),(Math.random()<.5?gMeaning:gWord)(p),gMath(pp()),p>=2?gPair(p):gListen(p)].map(normEN);
+  items=shuffle(items.concat(fixedItems("en",p,3).map(enrich)));
+  items.splice(RR(2,items.length),0,gRepeat(p));
+  return items};
+function startEnStory(id){sClick();const st=STORIES_EN.find(s=>s.id===id);recReset();
+  run={track:"en",w:"en",L:st.p,story:st,showFr:false,text:{id:st.id,title:st.title,emo:st.emo,type:"Story",body:st.s.map(x=>x[0]).join("\n\n")},phase:"read",items:st.qs.map(q=>normEN(Object.assign({sk:"en_lire",p:st.p},q))),i:0,streak:0,maxStreak:0};
+  view={s:"play"};render();window.scrollTo(0,0)}
+function startPronPractice(fi){sClick();const f=PRON_EN[fi],items=[];
+  for(let i=0;i<6;i++){const pr=f.pairs[i%f.pairs.length],a=Math.random()<.5,w=a?pr[0]:pr[1],o=a?pr[1]:pr[0];items.push(normEN({p:S.pal.en||1,sk:"en_pron",q:"Écoute bien : quel mot entends-tu ?",say:w,hear:w,o:[w,o],e:`C'était « ${w} ». Écoute encore la différence avec « ${o} ».`,pr:f.b.split(". ")[0]+"."}))}
+  run={track:"en",w:"en",L:S.pal.en||1,practice:fi,items:shuffle(items),i:0,streak:0,maxStreak:0};view={s:"play"};render();window.scrollTo(0,0)}
+
+/* ---------------- « répète et compare » (micro, facultatif) ---------------- */
+const REC={st:"idle",mr:null,url:null,timer:null};
+function recOK(){try{return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)}catch(e){return false}}
+function recHTML(){return `<div class="recbar">${REC.st==="rec"?`<button class="big rec on" onclick="recStop()">⏹️ Stop</button><span class="small">Je t'écoute… parle !</span>`:`<button class="big rec" onclick="recStart()">🎙️ ${REC.url?"Recommencer":"Je m'enregistre"}</button>`}${REC.url&&REC.st!=="rec"?`<button class="big go alt" onclick="recCompare()">👂 Comparer</button>`:""}</div>`}
+function recUpd(){const b=document.querySelector(".recbar");if(b)b.outerHTML=recHTML()}
+async function recStart(){try{speechSynthesis.cancel()}catch(e){}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];const mr=new MediaRecorder(st);
+    mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+    mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(REC.url)try{URL.revokeObjectURL(REC.url)}catch(e){}REC.url=ch.length?URL.createObjectURL(new Blob(ch,{type:mr.mimeType||"audio/mp4"})):null;REC.st="idle";recUpd()};
+    REC.mr=mr;mr.start();REC.st="rec";recUpd();clearTimeout(REC.timer);REC.timer=setTimeout(recStop,6000)}
+  catch(e){REC.st="idle";toast("🎙️ Micro indisponible");recUpd()}}
+function recStop(){clearTimeout(REC.timer);try{if(REC.mr&&REC.mr.state!=="inactive")REC.mr.stop()}catch(e){}}
+function recCompare(){const it=run.items[run.i],u=REC.url;if(!u)return;speakEN(it.say,{onend:()=>setTimeout(()=>{try{new Audio(u).play()}catch(e){}},350)})}
+function recReset(){recStop();if(REC.url)try{URL.revokeObjectURL(REC.url)}catch(e){}REC.url=null;REC.st="idle";REC.mr=null}
+function repeatHTML(it){const mic=S.mic&&recOK();
+  return `<div class="card qcard pop rep"><div class="qtools"><span class="tag">🗣️ À toi de parler !</span></div><div class="qtext">${esc(it.q)}</div>
+  <div class="repbox"><div class="repen">${esc(it.say)}</div><div class="repfr">${esc(it.fr)}</div>${it.pr?`<div class="prn">💡 ${esc(it.pr)}</div>`:""}</div>
+  <div class="saybar"><button class="big go" onclick="enAgain()">🔊 Écouter</button><button class="big ghost" onclick="speakEN(run.items[run.i].say,{rate:.6})">🐢 Lentement</button></div>
+  ${mic?recHTML():`<p class="small center">Répète la phrase à voix haute, en imitant bien la voix !</p>`}
+  <button class="big go next" onclick="repDone()">✅ Je l'ai dit !</button></div>`}
+function repDone(){const it=run.items[run.i];if(it.res)return;it.res="ok";S.enRep=(S.enRep||0)+1;recReset();save();next()}
+
+/* ---------------- histoires : lecture phrase par phrase ---------------- */
+function storyHTML(){const st=run.story;
+  return `<div class="card reader pop enstory"><div class="ttype">📖 Story · ${VEH[st.p][0]} palier ${st.p}</div><h2>${st.emo} ${esc(st.title)}</h2>
+  <div class="saybar"><button class="big go" onclick="storyPlay()">▶️ Écouter l'histoire</button><button class="big ghost" onclick="storyPlay(.65)">🐢 Lentement</button><button class="big ghost" onclick="run.showFr=!run.showFr;render()">${run.showFr?"🙈 Cacher":"🇫🇷 Voir"} la traduction</button></div>
+  <div class="sents">${st.s.map((x,i)=>`<p class="sent" id="sent${i}" onclick="sentSay(${i})"><span class="en">${esc(x[0])}</span>${run.showFr?`<span class="frt">${esc(x[1])}</span>`:""}</p>`).join("")}</div>
+  <p class="small center">👆 Touche une phrase pour l'entendre.</p><button class="big go next" onclick="try{speechSynthesis.cancel()}catch(e){};run.phase='q';render();window.scrollTo(0,0)">J'ai compris ! Aux questions ➜</button></div>`}
+function sentSay(i,rate,chain){document.querySelectorAll(".sent.on").forEach(e=>e.classList.remove("on"));const el=document.getElementById("sent"+i);if(!el||!run||!run.story)return;el.classList.add("on");
+  speakEN(run.story.s[i][0],{rate,queue:!!chain,onend:()=>{el.classList.remove("on");if(chain&&run&&run.story&&run.phase==="read"&&i+1<run.story.s.length&&document.getElementById("sent"+(i+1)))sentSay(i+1,rate,true)}})}
+function storyPlay(rate){try{speechSynthesis.cancel()}catch(e){}sentSay(0,rate,true)}
+
+/* ---------------- écrans de jeu ---------------- */
+const _playScreenEN=playScreen;
+playScreen=function(){const it=run&&run.items[run.i];
+  if(run&&run.track==="en"){const w=W("en");const head=`<div class="playhead" style="--c:${w.col};--s:${w.soft}"><span>${w.emo} ${headLabel()}</span>${progressDots()}</div>`;
+    if(run.story&&run.phase==="read")return head+storyHTML();
+    if(it&&it.type==="repeat")return head+repeatHTML(it)}
+  let h=_playScreenEN();
+  if(it&&it.say&&!(it.ls&&LESSONS[it.ls]&&!S.lessons[it.ls]&&!it.res))h=h.replace('<div class="qtext">',`<div class="saybar"><button class="big go say" onclick="speakEN(run.items[run.i].say)">🔊 Écouter</button><button class="big ghost" onclick="speakEN(run.items[run.i].say,{rate:.6})">🐢 Lentement</button></div><div class="qtext">`);
+  if(it&&it.pics)h=h.replace('<div class="opts','<div class="opts pics');
+  return h};
+const _fbEN=feedbackHTML;
+feedbackHTML=function(it){let h=_fbEN(it);
+  if((it.say||it.hear||it.ansSay)&&(it.res==="star"||it.res==="ok"||it.res==="miss")){const ex=`${it.hear?`<p class="heard">👂 Tu as entendu : <b>« ${esc(it.hear)} »</b></p>`:""}${it.pr?`<p class="prn">🗣️ ${esc(it.pr)}</p>`:""}<button class="big ghost sayagain" onclick="enAgain()">🔊 Réécouter</button>`;h=h.replace('<button class="big go next"',ex+'<button class="big go next"')}
+  return h};
+const _afterPlayEN=afterPlayRender;
+afterPlayRender=function(){_afterPlayEN();try{if(!run||run.phase==="read")return;const it=run.items[run.i];if(!it)return;
+  if(it.ls&&LESSONS[it.ls]&&!S.lessons[it.ls]&&!it.res)return;
+  if(it.say&&!it.res&&!it.played){it.played=true;speakEN(it.say)}
+  else if(it.res&&it.ansSay&&!it.saidAns){it.saidAns=true;speakEN(it.ansSay)}}catch(e){}};
+const _speakQEN=speakQ;
+speakQ=function(){const it=run&&run.items[run.i];if(it&&(it.say||it.type==="repeat")){speak(String(it.q).replace(/«[^»]*»/g," ").trim());return}_speakQEN()};
+const _goEN=go;
+go=function(s,e){songStop();recReset();try{speechSynthesis.cancel()}catch(x){}return _goEN(s,e)};
+const _nextEN=next;
+next=function(){recReset();try{speechSynthesis.cancel()}catch(x){}return _nextEN()};
+
+/* ---------------- leçons avec exemples à écouter ---------------- */
+function exChips(k){const L=LESSONS[k];return L&&L.ex?`<div class="wchips">${L.ex.map((x,i)=>`<button class="chip" onclick="speakEN(LESSONS['${k}'].ex[${i}])">🔊 ${esc(x)}</button>`).join("")}</div>`:""}
+const _lessonHTMLEN=lessonHTML;
+lessonHTML=function(k){return _lessonHTMLEN(k).replace('<div class="mascot">',exChips(k)+'<div class="mascot">')};
+lessonsScreen=function(){const ks=lessonsSeen();const grp=[["🇬🇧 Anglais",ks.filter(k=>k.indexOf("en_")===0)],["📚 Les autres îles",ks.filter(k=>k.indexOf("en_")!==0)]].filter(g=>g[1].length);
+  return `<section class="hero small"><h1>📒 Mon carnet de leçons</h1><p>${ks.length} leçon${ks.length>1?"s":""} découverte${ks.length>1?"s":""}</p></section>`+grp.map(g=>`<h3 class="center">${g[0]}</h3>`+g[1].map(k=>`<details class="card"><summary><b>${esc(LESSONS[k].t)}</b></summary><p>${esc(LESSONS[k].b)}</p>${exChips(k)}</details>`).join("")).join("")+`<p class="center"><button class="big ghost" onclick="go('map')">🏝️ Retour à l'archipel</button></p>`};
+
+/* ---------------- fin de partie : entraînement des sons, parties sans score pour « répète » ---------------- */
+const _finishEN=finish;
+finish=function(){if(run&&run.practice!=null){run.finished=true;const n=run.items.length,st=run.items.filter(i=>i.res==="star").length;run.st=st;run.ratio=st/n;run.newBadges=[];run.promo=null;S.sessions++;S.visited.en=1;save();view={s:"results"};render();window.scrollTo(0,0);sWin();confetti(run.ratio>=.6?200:100);return}
+  S.visited=S.visited||{};return _finishEN()};
+const _resultsEN=resultsScreen;
+resultsScreen=function(){if(!run||run.practice==null)return _resultsEN();const f=PRON_EN[run.practice],n=run.items.length;
+  return `<div class="card results pop"><div class="medal">${medalOf(run.ratio)}</div><h2>${run.st} étoile${run.st>1?"s":""} sur ${n}</h2><div class="starsrow">${run.items.map(i=>`<span>${i.res==="star"?"⭐":"☆"}</span>`).join("")}</div>${bubble("party",run.ratio>=.85?"Quelle oreille ! Tu entends les différences comme une vraie Anglaise !":"L'oreille s'entraîne petit à petit. Réécoute les paires, puis recommence !",100)}
+  <div class="rbtns"><button class="big go" onclick="startPronPractice(${run.practice})">🔁 Encore « ${esc(f.t)} »</button><button class="big ghost" onclick="go('levels',{w:'en',sub:'pron'})">🗣️ Les sons</button><button class="big ghost" onclick="go('map')">🏝️ L'archipel</button></div></div>`};
+
+/* ---------------- île : écran principal et modules ---------------- */
+function enBack(sub){return `<p><button class="big ghost" onclick="go('levels',{w:'en'${sub?`,sub:'${sub}'`:""}})">⬅️ ${sub==="songs"?"Les comptines":"Le Port des Langues"}</button></p>`}
+function modBtn(e,t,s,on){return `<button class="card enmod" onclick="${on}"><span class="me">${e}</span><b>${t}</b><small>${s}</small></button>`}
+const _levelScreenEN=levelScreen;
+levelScreen=function(wid){if(wid!=="en")return _levelScreenEN(wid);
+  const sub=view.sub;if(sub==="stories")return storiesScreen();if(sub==="songs")return songsScreen();if(sub==="song")return songScreen(view.id);if(sub==="pron")return pronScreen();
+  const w=W("en"),p=S.pal.en||1,mx=S.palMax.en||1,voiceOK=canSpeak()&&enVoices().length>0;
+  return `<section class="lvhead" style="--c:${w.col};--s:${w.soft}"><span class="iemo">${w.emo}</span><h2>${w.name}</h2><p>Écouter, parler, lire et chanter en anglais 🇬🇧</p></section>
+  ${voiceOK?"":`<div class="card warn">🔇 Je n'entends pas encore de voix anglaise sur cet appareil. Monte le son ; si ça ne marche toujours pas, demande à un adulte de regarder le coin des parents.</div>`}
+  <div class="card"><h3 class="center">Ton voyage en anglais : 9 paliers</h3>${ladderHTML("en")}<p class="small center">Dans chaque partie : écouter, comprendre, compter en anglais, découvrir le monde… et une phrase à répéter à voix haute ! 🔊 Monte le son.</p><div class="center"><button class="big go" onclick="startTrack('en')">${VEH[p][0]} Let's go ! Palier ${p}</button></div></div>
+  <div class="enmods">${modBtn("📖","Histoires",`${STORIES_EN.filter(s=>s.p<=mx).length} sur ${STORIES_EN.length} à lire`,"go('levels',{w:'en',sub:'stories'})")}${modBtn("🎵","Comptines",`${SONGS_EN.filter(s=>s.p<=mx).length} sur ${SONGS_EN.length} à chanter`,"go('levels',{w:'en',sub:'songs'})")}${modBtn("🗣️","Les sons de l'anglais","Entraîne ton oreille","go('levels',{w:'en',sub:'pron'})")}${modBtn("📒","Mon carnet","Les leçons découvertes","go('lessons')")}</div>`};
+function lockTxt(p){return `Débloqué au palier ${p} ${VEH[p][0]}`}
+function storiesScreen(){const mx=S.palMax.en||1;
+  return enBack()+`<section class="hero small"><h1>📖 Stories</h1><p>Des histoires en anglais, lues par une voix anglaise. Touche chaque phrase pour l'entendre !</p></section><div class="enlist">`+STORIES_EN.map(s=>{const ok=s.p<=mx,r=S.readTexts[s.id];
+    return `<button class="card enitem ${ok?"":"lock"}" ${ok?`onclick="startEnStory('${s.id}')"`:"disabled"}><span class="me">${ok?s.emo:"🔒"}</span><span><b>${esc(s.title)}</b><small>${ok?(r?`✅ Lue ${r} fois`:"✨ Nouvelle !"):lockTxt(s.p)}</small></span></button>`}).join("")+`</div>`}
+function songsScreen(){const mx=S.palMax.en||1;
+  return enBack()+`<section class="hero small"><h1>🎵 Comptines</h1><p>Écoute les paroles, puis chante en suivant la ligne qui s'allume !</p></section><div class="enlist">`+SONGS_EN.slice().sort((a,b)=>a.p-b.p).map(s=>{const ok=s.p<=mx,r=S.songs[s.id];
+    return `<button class="card enitem ${ok?"":"lock"}" ${ok?`onclick="go('levels',{w:'en',sub:'song',id:'${s.id}'})"`:"disabled"}><span class="me">${ok?s.emo:"🔒"}</span><span><b>${esc(s.title)}</b><small>${ok?(r?`🎤 Chantée ${r} fois`:"✨ Nouvelle !"):lockTxt(s.p)}</small></span></button>`}).join("")+`</div>`}
+function songScreen(id){const s=SONGS_EN.find(x=>x.id===id);if(!s)return songsScreen();const nm=S.name||"friend";
+  return enBack("songs")+`<div class="card song pop"><h2>${s.emo} ${esc(s.title)}</h2><p class="small">${esc(s.src)}</p>
+  <div class="saybar"><button class="big go" onclick="songRead('${id}')">🔊 Écouter les paroles</button><button class="big go alt" onclick="songPlay('${id}',1)">🎵 Chanter avec la musique</button><button class="big ghost" onclick="songPlay('${id}',.75)">🐢 Musique plus lente</button><button class="big ghost" onclick="songStop()">⏹️ Stop</button></div>
+  <div class="lyrics">${s.lines.map((l,i)=>`<p class="ly" id="ly${i}" onclick="lineSay('${id}',${i})">${esc(l[0].replace("{name}",nm))}</p>`).join("")}</div>
+  <details class="frbox"><summary>🇫🇷 Ce que ça veut dire</summary><p>${esc(s.fr)}</p></details></div>`}
+function pronScreen(){
+  return enBack()+`<section class="hero small"><h1>🗣️ Les sons de l'anglais</h1><p>Touche un mot pour l'écouter. Compare les paires : on dirait les mêmes mots… et pourtant non !</p></section>`+PRON_EN.map((f,fi)=>`<div class="card pronc"><h3>${f.emo} ${esc(f.t)}</h3><p>${esc(f.b)}</p><div class="wchips">${f.w.map(x=>`<button class="chip" onclick="speakEN('${x}')">🔊 ${esc(x)}</button>`).join("")}</div>${f.pairs?`<div class="pairs">${f.pairs.map(pr=>`<span class="pair"><button class="chip" onclick="speakEN('${pr[0]}')">${pr[0]}</button><b>≠</b><button class="chip" onclick="speakEN('${pr[1]}')">${pr[1]}</button></span>`).join("")}</div><div class="center"><button class="big go" onclick="startPronPractice(${fi})">🎯 Entraîne ton oreille</button></div>`:""}</div>`).join("")}
+
+/* ---------------- comptines : mélodie + karaoké ---------------- */
+let SONGT=[],SONGO=[];
+function noteF(n){const m=/^([A-G])(#?)(\d)$/.exec(n);const idx={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]?1:0);return 440*Math.pow(2,(12*(+m[3]+1)+idx-69)/12)}
+function songStop(){SONGT.forEach(clearTimeout);SONGT=[];SONGO.forEach(o=>{try{o.stop()}catch(e){}});SONGO=[];try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll(".ly.on").forEach(e=>e.classList.remove("on"))}
+function lyOn(i){document.querySelectorAll(".ly.on").forEach(e=>e.classList.remove("on"));const el=document.getElementById("ly"+i);if(el){el.classList.add("on");try{el.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}}return el}
+function playNote(f,t,d){const o=AC.createOscillator(),g=AC.createGain(),o2=AC.createOscillator(),g2=AC.createGain();o.type="triangle";o.frequency.value=f;o2.type="sine";o2.frequency.value=f*2;g2.gain.value=.2;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.1,d));o.connect(g);o2.connect(g2);g2.connect(g);g.connect(AC.destination);o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d+.05);SONGO.push(o,o2)}
+function songDone(id){document.querySelectorAll(".ly.on").forEach(e=>e.classList.remove("on"));S.songs=S.songs||{};S.songs[id]=(S.songs[id]||0)+1;save();extraBadges(true);toast("🎵 Bravo, quelle belle voix !")}
+function songPlay(id,speed){songStop();const s=SONGS_EN.find(x=>x.id===id);try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.resume)AC.resume()}catch(e){return}
+  const beat=60/s.tempo/(speed||1);let t=AC.currentTime+.3;
+  s.lines.forEach((l,i)=>{SONGT.push(setTimeout(()=>lyOn(i),Math.max(0,(t-AC.currentTime)*1000)));l[1].split(" ").forEach(tok=>{const [n,d]=tok.split("/");const dur=(d?+d:1)*beat;playNote(noteF(n),t,dur*.9);t+=dur});t+=beat*.6});
+  SONGT.push(setTimeout(()=>songDone(id),(t-AC.currentTime)*1000+150))}
+function lineSay(id,i,chain,rate){const s=SONGS_EN.find(x=>x.id===id);const el=lyOn(i);
+  speakEN(s.lines[i][0],{rate:rate||.85,queue:!!chain,onend:()=>{if(el)el.classList.remove("on");if(chain&&view.sub==="song"&&view.id===id&&i+1<s.lines.length)lineSay(id,i+1,true,rate)}})}
+function songRead(id){songStop();lineSay(id,0,true)}
+
+/* ---------------- défi surprise : une question d'anglais en plus ---------------- */
+const _defiEN=startDefi;
+startDefi=function(){_defiEN();try{const it=fixedItems("en",S.pal.en||1,1).map(enrich)[0];if(it&&run){run.items.splice(RR(1,run.items.length),0,it);render()}}catch(e){}};
+
+/* ---------------- trophées ---------------- */
+BADGES.push({id:"en_first",e:"💬",t:"Hello!",d:"Terminer une première partie en anglais"},{id:"en_story",e:"📖",t:"Story time",d:"Lire 3 histoires en anglais"},{id:"en_song",e:"🎵",t:"La chorale",d:"Chanter 3 comptines différentes"},{id:"en_parrot",e:"🦜",t:"Perroquet",d:"Répéter 20 phrases en anglais"},{id:"en_gold",e:"🫖",t:"Tea time",d:"Médaille d'or au Port des Langues"});
+const _extraEN=extraBadges;
+extraBadges=function(notify){const got=_extraEN(notify)||[];
+  const c={en_first:Object.keys(S.pbest||{}).some(k=>k.indexOf("en:")===0),en_gold:[1,2,3,4,5,6,7,8,9].some(L=>((S.pbest||{})["en:"+L]||0)>=.85),en_parrot:(S.enRep||0)>=20,en_song:Object.keys(S.songs||{}).length>=3,en_story:STORIES_EN.filter(s=>(S.readTexts||{})[s.id]).length>=3};
+  const g2=[];BADGES.forEach(b=>{if(c[b.id]&&!S.badges[b.id]){S.badges[b.id]=new Date().toLocaleDateString("fr-FR");g2.push(b)}});
+  if(g2.length){save();if(notify)setTimeout(()=>g2.forEach((b,i)=>setTimeout(()=>toast(`🏆 ${b.e} ${b.t} !`),i*1900)),700)}
+  return got.concat(g2)};
+
+/* ---------------- coin des parents : voix et micro ---------------- */
+function enSettingsHTML(){const vs=enVoices(),cur=enVoice(),r=S.enRate||.9;
+  return `<div class="card"><h2>🇬🇧 Anglais : voix et micro</h2>
+  <p class="small">Les mots et les phrases en anglais sont lus par une voix de synthèse installée sur l'appareil. Elle fonctionne sans connexion et rien n'est envoyé sur internet.</p>
+  ${vs.length?`<label class="lbl">Voix anglaise<select id="envoice" onchange="S.enVoice=this.value;save();speakEN('Hello! How are you today?')">${vs.map(v=>`<option value="${esc(v.voiceURI).replace(/"/g,"&quot;")}" ${cur&&cur.voiceURI===v.voiceURI?"selected":""}>${esc(v.name)} (${esc(v.lang)})${/premium|enhanced|améliorée/i.test(v.voiceURI+" "+v.name)?" ⭐":""}</option>`).join("")}</select></label>`:`<p><b>Aucune voix anglaise trouvée pour l'instant</b> (elles se chargent parfois au bout de quelques secondes).</p>`}
+  <label class="lbl">Vitesse de la voix<select onchange="S.enRate=+this.value;save();speakEN('Hello! This is my speed.')">${[[.75,"Lente"],[.9,"Normale (conseillée)"],[1,"Rapide"]].map(([x,l])=>`<option value="${x}" ${r==x?"selected":""}>${l}</option>`).join("")}</select></label>
+  <p><button class="big ghost" onclick="speakEN('Hello! My name is Pilou. Welcome to the Archipelago!')">🔊 Tester la voix</button></p>
+  <p class="small">💡 Pour une voix bien plus naturelle sur iPad ou iPhone : <b>Réglages → Accessibilité → Contenu énoncé → Voix → Anglais</b>, puis téléchargez une voix « Améliorée » ou « Premium » (de préférence anglais du Royaume-Uni). Revenez ensuite ici et choisissez-la (elle est marquée ⭐).</p>
+  <label class="tgl"><input type="checkbox" ${S.mic?"checked":""} onchange="S.mic=this.checked;save()"> 🎙️ Activer « Répète et compare »</label>
+  <p class="small">L'enfant s'enregistre, puis réécoute sa voix juste après le modèle. L'enregistrement reste uniquement dans la mémoire de l'appareil le temps de l'exercice : il n'est ni sauvegardé ni envoyé. L'appareil demandera l'autorisation d'utiliser le micro. Désactivé par défaut.${recOK()?"":" ⚠️ Ce navigateur ne permet pas l'enregistrement."}</p></div>`}
+const _parentsEN=parents;
+parents=function(){const h=_parentsEN(),k='<div class="card"><h2>Progression CE2',i=h.indexOf(k);return i>=0?h.slice(0,i)+enSettingsHTML()+h.slice(i):h+enSettingsHTML()};
+
 
 render();
 
